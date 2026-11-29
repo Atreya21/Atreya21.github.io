@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atreya Ghoshal | Academic Portfolio &amp; Research Demonstrations</title>
+  <meta name="description" content="Academic Portfolio of Atreya Ghoshal - Researcher in Discrete Dynamical Systems, Geometric Structures, Spatial Packing, and Applied Statistics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --bg-card: #111827;
+      --bg-surface: #1e293b;
+      --border-color: #334155;
+      --border-focus: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 15, 29, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      font-size: 11px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn-cv {
+      background: #2563eb;
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-cv:hover {
+      background: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--border-color);
+      background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 18px;
+      color: #cbd5e1;
+      max-width: 820px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+    .meta-item a { color: #60a5fa; text-decoration: none; }
+    .meta-item a:hover { text-decoration: underline; }
+
+    /* Quick Metrics Grid */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: #475569;
+    }
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .section-header {
+      margin-bottom: 40px;
+    }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #60a5fa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 760px;
+    }
+
+    /* Interactive Demos Grid */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .demo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s;
+    }
+    .demo-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+      transform: translateY(-3px);
+    }
+    .demo-card-top {
+      margin-bottom: 20px;
+    }
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+    }
+    .pill-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .pill-purple { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .pill-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    .demo-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .demo-text {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .demo-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: #cbd5e1;
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover { background: #334155; color: #fff; }
+
+    /* Research Papers Cards */
+    .paper-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+    .paper-card:hover { border-color: #475569; }
+    .paper-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .paper-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .paper-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      margin-left: 14px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .paper-authors {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+    }
+    .paper-authors strong { color: #cbd5e1; }
+    .paper-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .paper-links a {
+      color: #60a5fa;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .paper-links a:hover { text-decoration: underline; }
+
+    /* Intellectual Property & Inventions */
+    .patents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .patent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .patent-badge-pub {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 10px;
+    }
+    .patent-badge-pend {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      margin-bottom: 10px;
+    }
+    .patent-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .patent-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 10px;
+    }
+    .patent-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* List Items */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .item-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .item-left h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 4px;
+    }
+    .item-left p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .item-tag {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: #a78bfa;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      padding: 50px 0;
+      background: #060913;
+      border-top: 1px solid var(--border-color);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 32px; }
+      .nav-links { display: none; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .paper-header { flex-direction: column; gap: 8px; }
+      .paper-badge { margin-left: 0; }
+      .item-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        Atreya Ghoshal
+        <span class="brand-badge">Mathematics &amp; Statistics</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#simulators">Interactive Demos</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#patents">Patents</a></li>
+        <li><a href="#awards">Honors</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="https://www.linkedin.com/in/atreya-ghoshal" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/Atreya21" target="_blank">GitHub</a></li>
+        <li><a href="Atreya_Ghoshal_Academic_CV.pdf" target="_blank" class="btn-cv">Download CV</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span>&bull;</span> Candidate for MSc Mathematics &amp; ESOP Fellowship, ETH Zurich
+      </div>
+      <h1 class="hero-title">
+        Atreya Ghoshal<br>
+        <span>Discrete Dynamical Systems, Geometric Structures &amp; Statistics</span>
+      </h1>
+      <p class="hero-subtitle">
+        Undergraduate Researcher at Manipal University Jaipur and Founder of the Mentis Mathematics Foundation. 
+        Formulating closed-form parametric fixed points, recursive spatial division trees, and high-dimensional statistical models, 
+        supported by reproducible open-source computational engines and real-time interactive web simulations.
+      </p>
+
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span>Location:</span> Jaipur, Rajasthan, India
+        </div>
+        <div class="meta-item">
+          <span>Email:</span> <a href="mailto:atreyaghoshal@gmail.com">atreyaghoshal@gmail.com</a>
+        </div>
+        <div class="meta-item">
+          <span>LinkedIn:</span> <a href="https://www.linkedin.com/in/atreya-ghoshal" target="_blank">linkedin.com/in/atreya-ghoshal</a>
+        </div>
+        <div class="meta-item">
+          <span>GitHub:</span> <a href="https://github.com/Atreya21" target="_blank">github.com/Atreya21</a>
+        </div>
+        <div class="meta-item">
+          <span>Archival DOI:</span> <a href="https://doi.org/10.5281/zenodo.15624440" target="_blank">10.5281/zenodo.15624440</a>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-val">1 Published</div>
+          <div class="stat-label">Indian Patent (Modular Calendar)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">2 Pending</div>
+          <div class="stat-label">Spatial &amp; Solid Patents Filed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">Best Poster</div>
+          <div class="stat-label">ICEWSTEAM 2025 (ACS / IOP)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">MTTS Fellow</div>
+          <div class="stat-label">National Math &amp; Stats Trust</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Research Demonstrators -->
+  <section id="simulators">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Reproducible Computational Mathematics</span>
+        <h2 class="section-title">Live Interactive Web Demonstrations</h2>
+        <p class="section-desc">
+          Live client-side mathematical engines executing the exact formulations, algorithms, and 3D geometric models 
+          derived in our research. Fully accessible in your browser with zero installation.
+        </p>
+      </div>
+
+      <div class="demos-grid">
+        <!-- Solid Analysis Demo -->
+        <div class="demo-card">
+          <div class="demo-card-top">
+            <span class="demo-pill pill-blue">3D Spatial Packing &bull; Three.js</span>
+            <h3 class="demo-title">Solid Analysis: Conjoint Deviation Tree</h3>
+            <p class="demo-text">
+              Real-time interactive 3D demonstration of recursive material block division and component packing. 
+              Visualizes 26-directional spatial tessellations, orthogonal periodic coordinate matrices, and space-filling metrics.
+            </p>
+          </div>
+          <div class="demo-actions">
+            <a href="https://Atreya21.github.io/solid-analysis/" target="_blank" class="btn btn-primary">Launch 3D Demo &rarr;</a>
+            <a href="https://github.com/Atreya21/solid-analysis" target="_blank" class="btn btn-secondary">Source Code</a>
+          </div>
+        </div>
+
+        <!-- Kaprekar Simulator -->
+        <div class="demo-card">
+          <div class="demo-card-top">
+            <span class="demo-pill pill-emerald">Fixed Points &bull; X-Digit Bound Engine</span>
+            <h3 class="demo-title">Kaprekar Routine: Parametric Dynamics</h3>
+            <p class="demo-text">
+              Evaluates Atreya Ghoshal's five closed-form Diophantine families for infinite digit arrays. 
+              Features the generalized X-digit upper bound engine, computing monotonic set contractions down to invariant attractors.
+            </p>
+          </div>
+          <div class="demo-actions">
+            <a href="https://Atreya21.github.io/Kaprekar-s-Routine-Analysis-v1.0/" target="_blank" class="btn btn-primary">Launch Simulator &rarr;</a>
+            <a href="https://github.com/Atreya21/Kaprekar-s-Routine-Analysis-v1.0" target="_blank" class="btn btn-secondary">Source Code</a>
+          </div>
+        </div>
+
+        <!-- Collatz Trajectories -->
+        <div class="demo-card">
+          <div class="demo-card-top">
+            <span class="demo-pill pill-purple">Dynamical Systems &bull; Trajectory Explorer</span>
+            <h3 class="demo-title">Collatz Conjecture: Sequence Bounds</h3>
+            <p class="demo-text">
+              Simulates sequence trajectories, peak values, stopping times, and logarithmic residue parity bounds. 
+              Implements multi-paradigm dynamical modeling for 3n+1 sequence behavior across arbitrary large integers.
+            </p>
+          </div>
+          <div class="demo-actions">
+            <a href="https://Atreya21.github.io/collatz-trajectories/" target="_blank" class="btn btn-primary">Launch Explorer &rarr;</a>
+            <a href="https://github.com/Atreya21/collatz-trajectories" target="_blank" class="btn btn-secondary">Source Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Manuscripts -->
+  <section id="research">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Scholarly Contributions</span>
+        <h2 class="section-title">Research Manuscripts (Under Peer Review)</h2>
+        <p class="section-desc">
+          Joint investigations conducted under the mentorship of Dr. Kalpna Sharma (Department of Mathematics and Statistics, MUJ). 
+          Computational frameworks and interactive models are open-source; full analytical texts will be updated following institutional review.
+        </p>
+      </div>
+
+      <!-- Paper 1 -->
+      <div class="paper-card">
+        <div class="paper-header">
+          <h3 class="paper-title">Descending Chaos and Ascending Order: Formulating Fixed Points and Convergence in Kaprekar's Routine for Infinite Digit Arrays</h3>
+          <span class="paper-badge">Best Poster Award, ICEWSTEAM 2025</span>
+        </div>
+        <div class="paper-authors">
+          Authors: <strong>Atreya Ghoshal</strong> &amp; <strong>Dr. Kalpna Sharma</strong> (Manipal University Jaipur)
+        </div>
+        <p class="paper-desc">
+          Derives five exact Diophantine linear constraints relating arbitrary digit lengths x to structural repetition indices (a, b, c, d) 
+          of infinite Kaprekar fixed-point families. Implements a generalized computational algorithm proving that monotonic valid set contraction 
+          terminates at minimal invariant attractors (fixed points or periodic cycles) across arbitrary digit dimensions.
+        </p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.5281/zenodo.15624440" target="_blank">Permanent Zenodo DOI: 10.5281/zenodo.15624440</a>
+          <span>&bull;</span>
+          <a href="https://github.com/Atreya21/Kaprekar-s-Routine-Analysis-v1.0" target="_blank">Computational Framework &amp; Code</a>
+          <span>&bull;</span>
+          <a href="https://Atreya21.github.io/Kaprekar-s-Routine-Analysis-v1.0/" target="_blank">Interactive Web Engine</a>
+        </div>
+      </div>
+
+      <!-- Paper 2 -->
+      <div class="paper-card">
+        <div class="paper-header">
+          <h3 class="paper-title">Solid Analysis: A Unified Theory of Three-Dimensional Mathematical Structures</h3>
+          <span class="paper-badge" style="background:rgba(59,130,246,0.15); color:#60a5fa; border-color:rgba(59,130,246,0.3);">National Finalist, APOGEE BITS Pilani</span>
+        </div>
+        <div class="paper-authors">
+          Authors: <strong>Atreya Ghoshal</strong> &amp; <strong>Dr. Kalpna Sharma</strong> (Manipal University Jaipur)
+        </div>
+        <p class="paper-desc">
+          Establishes an exploratory mathematical framework for three-dimensional structures using Recursive Conjoint Division Trees (RCDT) 
+          and an Orthogonal Periodic Coordinate Matrix. Formulates 26-directional facet connectivity, volume-preserving convex tessellations, 
+          and exact coordinate transformations for spatial component packing and physical computational devices.
+        </p>
+        <div class="paper-links">
+          <a href="https://github.com/Atreya21/solid-analysis" target="_blank">Spatial Algorithms &amp; Repository</a>
+          <span>&bull;</span>
+          <a href="https://Atreya21.github.io/solid-analysis/" target="_blank">Live 3D Conjoint Tree Simulator</a>
+        </div>
+      </div>
+
+      <!-- Paper 3 -->
+      <div class="paper-card">
+        <div class="paper-header">
+          <h3 class="paper-title">An Analytical Investigation of the Collatz Conjecture Through Recursive Sequence Bounds and Multi-Paradigm Dynamical Systems</h3>
+          <span class="paper-badge" style="background:rgba(139,92,246,0.15); color:#c084fc; border-color:rgba(139,92,246,0.3);">Under Review</span>
+        </div>
+        <div class="paper-authors">
+          Authors: <strong>Atreya Ghoshal</strong> &amp; <strong>Dr. Kalpna Sharma</strong> (Manipal University Jaipur)
+        </div>
+        <p class="paper-desc">
+          Analyzes recursive stopping-time bounds, logarithmic compression ratios, and residue distribution orbits under the 3n+1 mapping. 
+          Constructs multi-paradigm trajectory tracking algorithms to examine non-divergence and finite-cycle convergence across high-order integer spaces.
+        </p>
+        <div class="paper-links">
+          <a href="https://github.com/Atreya21/collatz-trajectories" target="_blank">Dynamical Algorithms Repository</a>
+          <span>&bull;</span>
+          <a href="https://Atreya21.github.io/collatz-trajectories/" target="_blank">Interactive Trajectory Explorer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intellectual Property & Patents -->
+  <section id="patents">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Inventive Contributions</span>
+        <h2 class="section-title">Intellectual Property &amp; Patents</h2>
+        <p class="section-desc">
+          Applied mathematical and mechanical inventions transforming modular arithmetic and geometric algorithms into physical systems.
+        </p>
+      </div>
+
+      <div class="patents-grid">
+        <div class="patent-card">
+          <span class="patent-badge-pub">Patent Published &bull; Indian Patent Office</span>
+          <h3 class="patent-title">Perpetual Monthly Calendar</h3>
+          <p class="patent-meta">InPASS App No.: 202411041289 &bull; Published: May 28, 2024</p>
+          <p class="patent-desc">
+            Mathematical-mechanical mechanism utilizing discrete modular congruence arithmetic for perpetual cyclic calendar computation. 
+            Featured across national broadcast and print media including Aaj Tak Bangla, News18 Bangla, Ei Somoy, and Prothom Bangla.
+          </p>
+        </div>
+
+        <div class="patent-card">
+          <span class="patent-badge-pend">Patent Application &bull; Indian Patent Office</span>
+          <h3 class="patent-title">Optimized 3D Material Block Cutting &amp; Spatial Component Packing Using Recursive Conjoint Division Trees</h3>
+          <p class="patent-meta">Status: Application Pending</p>
+          <p class="patent-desc">
+            Automated system and method for three-dimensional material conservation, bounding-box reduction, and collision-free spatial tessellation 
+            using the mathematical Conjoint Division Tree framework.
+          </p>
+        </div>
+
+        <div class="patent-card">
+          <span class="patent-badge-pend">Patent Application &bull; Indian Patent Office</span>
+          <h3 class="patent-title">Parametric Classification &amp; Combinatorial Morphology of 3D Solids Using Orthogonal Periodic Matrices</h3>
+          <p class="patent-meta">Status: Application Pending</p>
+          <p class="patent-desc">
+            Computer-implemented system and method for geometric feature synthesis, surface facet indexing, and morphological prediction 
+            of polyhedral solids via periodic orthogonal coordinate representations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honors, Distinctions & Fellowships -->
+  <section id="awards">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Recognition &amp; Excellence</span>
+        <h2 class="section-title">Honors, Research Awards &amp; Fellowships</h2>
+      </div>
+
+      <div class="item-list">
+        <div class="item-row">
+          <div class="item-left">
+            <h4>Best Poster Award &bull; ICEWSTEAM 2025</h4>
+            <p>Sponsored by the American Chemical Society (ACS) and IOP Publishing. Awarded for Kaprekar routine research and fixed-point formulations.</p>
+          </div>
+          <span class="item-tag">October 2025</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>MTTS Project Researcher &amp; Workshop Mentor</h4>
+            <p>Mathematics Training and Talent Search Programme (MTTS Trust, India). Funded by the National Board for Higher Mathematics (NBHM). Mentored students in statistics and R.</p>
+          </div>
+          <span class="item-tag">2025 &ndash; 2026</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>1st Place, Poster Presentation Award &bull; ICFAiSE-2025</h4>
+            <p>ICFAI University Jaipur. Awarded for the "Infinity Calendar" project modeling perpetual cyclic calendar systems via modular congruence.</p>
+          </div>
+          <span class="item-tag">2025</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>First Prize (Winner) &bull; MATHARENA '26</h4>
+            <p>Jesus and Mary College, Delhi University. Awarded First Place for "Modified Napier's Bone for the 21st Century" using the Conjoint Division Tree method.</p>
+          </div>
+          <span class="item-tag">April 2026</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>Top 10 National Finalist &bull; APOGEE 2025</h4>
+            <p>BITS Pilani. Selected among national finalists in the Engineering Prototype Showcase for the foundational framework of Solid Analysis.</p>
+          </div>
+          <span class="item-tag">2025</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>Residential Research Intern (RISE 2025)</h4>
+            <p>CSIBER, Kolhapur. Competitive research fellowship in applied statistics, SPSS regression modeling, and sustainable development analytics.</p>
+          </div>
+          <span class="item-tag">Dec 2025 &ndash; Jan 2026</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>International Mathematics Olympiad (IMO &bull; SOF)</h4>
+            <p>Achieved Top 100 international rankings on five occasions; secured Zonal Rank 13 in 2018. Top 25 in National Science Olympiad.</p>
+          </div>
+          <span class="item-tag">Top 100 Global</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership & Foundation -->
+  <section id="leadership">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Service &amp; Impact</span>
+        <h2 class="section-title">Leadership, Governance &amp; Outreach</h2>
+      </div>
+
+      <div class="item-list">
+        <div class="item-row">
+          <div class="item-left">
+            <h4>Founder &amp; Managing Trustee &bull; Mentis Mathematics Foundation</h4>
+            <p>Established a non-profit foundation to democratize proof-oriented mathematics education, promote undergraduate research, and build open learning pipelines globally.</p>
+          </div>
+          <span class="item-tag">2025 &ndash; Present</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>President &bull; TRACTRIX Club (Mathematics Society, MUJ)</h4>
+            <p>Directed the university's premier mathematics society; organized academic symposiums, math-modeling workshops, and peer-mentoring sessions for 200+ members.</p>
+          </div>
+          <span class="item-tag">AY 2024 &ndash; 2025</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>Core Student Member &bull; Central Library Advisory Committee</h4>
+            <p>Nominated to advise the Central Library Board and Directorate of Student Welfare (DSW) on digital academic subscriptions and research journal allocations.</p>
+          </div>
+          <span class="item-tag">AY 2024 &ndash; 2026</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>Class Representative (CR) &bull; Manipal University Jaipur</h4>
+            <p>Elected for 3 consecutive academic years (6 semesters); served as the primary liaison between 60+ students and the academic faculty board.</p>
+          </div>
+          <span class="item-tag">2023 &ndash; 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Background & Testing -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Academic Qualifications</span>
+        <h2 class="section-title">Education &amp; Standardized Testing</h2>
+      </div>
+
+      <div class="item-list">
+        <div class="item-row">
+          <div class="item-left">
+            <h4>B.Sc. (Hons.) Mathematics &bull; Manipal University Jaipur</h4>
+            <p>Cumulative GPA: <strong>8.42 / 10.0</strong> &bull; Relevant Coursework: Probability Theory, Real Analysis, Linear Algebra, Differential Equations, Abstract Algebra, Numerical Methods.</p>
+          </div>
+          <span class="item-tag">Graduating June 2026</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>IELTS Academic (IDP Education) &bull; Overall Band 7.5 (CEFR C1 Level)</h4>
+            <p>Test Date: Nov 26, 2026 &bull; TRF No.: <strong>26IA522399GHOA009A</strong> &bull; Listening: <strong>8.0</strong>, Reading: <strong>8.0</strong>, Writing: <strong>7.0</strong>, Speaking: <strong>7.0</strong> (Zero sub-bands below 7.0).</p>
+          </div>
+          <span class="item-tag">Official CEFR C1</span>
+        </div>
+
+        <div class="item-row">
+          <div class="item-left">
+            <h4>Senior Secondary (Class XII) &amp; Secondary (Class X) &bull; WBCHSE / WBBSE</h4>
+            <p>Class XII: <strong>84.0%</strong> (PCMB) &bull; Class X: <strong>90.0%</strong> (Top Percentile distinction).</p>
+          </div>
+          <span class="item-tag">First Class Dist.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <p style="color:#f8fafc; font-weight:600; margin-bottom:4px;">Atreya Ghoshal</p>
+        <p>&copy; 2026 Atreya Ghoshal. Department of Mathematics &amp; Statistics, Manipal University Jaipur.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/atreya-ghoshal" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Atreya21" target="_blank">GitHub</a>
+        <a href="https://doi.org/10.5281/zenodo.15624440" target="_blank">Zenodo</a>
+        <a href="mailto:atreyaghoshal@gmail.com">Email</a>
+        <a href="Atreya_Ghoshal_Academic_CV.pdf" target="_blank">Academic CV (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
