@@ -190,6 +190,14 @@
     });
   }
 
+  var ptrX = innerWidth * 0.5, ptrY = innerHeight * 0.4, hasPtr = false;
+  if (!reduce) {
+    addEventListener('pointermove', function (e) {
+      ptrX = e.clientX; ptrY = e.clientY; hasPtr = true;
+      kick();
+    }, { passive: true });
+  }
+
   var raf = 0;
   function tick() {
     raf = 0;
@@ -203,12 +211,25 @@
       } else {
         it.cur = it.target;
       }
-      var off = (1 - it.cur) * it.p.dist;
-      if (it.p.axis === 'x') {
-        it.img.style.transform = 'translate3d(' + off.toFixed(1) + 'px,0,0)';
-      } else {
-        it.img.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+
+      var targetRx = 0, targetRy = 0;
+      if (hasPtr && it.cur > 0.1 && !reduce) {
+        var b = it.wrap.getBoundingClientRect();
+        if (b.bottom > -40 && b.top < innerHeight + 40) {
+          var cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.35;
+          var nx = Math.max(-1, Math.min(1, (ptrX - cx) / Math.max(180, innerWidth * 0.4)));
+          var ny = Math.max(-1, Math.min(1, (ptrY - cy) / Math.max(180, innerHeight * 0.4)));
+          targetRy = nx * 13;
+          targetRx = -ny * 7;
+        }
       }
+      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.16;
+      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.16;
+      if (Math.abs(targetRx - it.rx) > 0.05 || Math.abs(targetRy - it.ry) > 0.05) moving = true;
+
+      var off = (1 - it.cur) * it.p.dist;
+      var tx = it.p.axis === 'x' ? off.toFixed(1) + 'px,0,0' : '0,' + off.toFixed(1) + 'px,0';
+      it.img.style.transform = 'perspective(520px) translate3d(' + tx + ') rotateY(' + it.ry.toFixed(2) + 'deg) rotateX(' + it.rx.toFixed(2) + 'deg)';
       it.img.style.opacity = it.p.fade ? it.cur.toFixed(2) : (it.cur > 0.02 ? '1' : '0');
     });
     if (moving && !reduce) raf = requestAnimationFrame(tick);

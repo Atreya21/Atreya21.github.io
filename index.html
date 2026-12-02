@@ -338,7 +338,6 @@
             </p>
             <div class="cta">
               <a href="Atreya_Ghoshal_Academic_CV.pdf" target="_blank" rel="noopener" class="btn primary">Academic CV (PDF) &darr;</a>
-              <a href="https://atreyaghoshal.shinyapps.io/indian_housing_shiny/" target="_blank" rel="noopener" class="btn sage">Live Shiny App &rarr;</a>
               <a href="#work" class="btn">Explore Work</a>
             </div>
             <div class="soc-chips">
@@ -358,7 +357,7 @@
           <div class="win-tabs" role="tablist">
             <button type="button" class="win-tab active" data-tab="collatz">Collatz Lab</button>
             <button type="button" class="win-tab" data-tab="kaprekar">Kaprekar 6174</button>
-            <button type="button" class="win-tab" data-tab="solid">3D Solid Matrix</button>
+            <button type="button" class="win-tab" data-tab="solid">Conjoint Division Tree</button>
           </div>
         </div>
         <div class="sandbox-controls" id="sandbox-controls">
@@ -542,7 +541,7 @@
         <article class="pcard wide" data-cat="platform">
           <div class="pbar">
             <span class="lights"><i></i><i></i><i></i></span>
-            <span>mentis-chi.vercel.app</span>
+            <span>mentismathematicsfoundation.com</span>
             <span class="kind">LIVE PLATFORM</span>
           </div>
           <div class="pbody">
@@ -551,7 +550,7 @@
             <p class="desc">Full-stack educational platform built to democratize proof-oriented mathematics, undergraduate research mentorship, and structured learning pipelines globally.</p>
             <div class="stack"><span>Full-Stack Web</span><span>PostgreSQL</span><span>SMTP / Gmail API</span><span>Vercel &amp; Render</span></div>
             <div class="pactions">
-              <a href="https://mentis-chi.vercel.app" target="_blank" rel="noopener">Visit Mentis &rarr;</a>
+              <a href="https://mentismathematicsfoundation.com" target="_blank" rel="noopener">Visit Mentis &rarr;</a>
               <button type="button" class="inspect" data-proj="mentis">Inspect</button>
               <button type="button" class="ptoggle">Details</button>
             </div>
@@ -671,7 +670,7 @@
           <div>GitHub: <a href="https://github.com/Atreya21" target="_blank" rel="noopener">github.com/Atreya21</a></div>
           <div>LinkedIn: <a href="https://www.linkedin.com/in/atreya-ghoshal" target="_blank" rel="noopener">linkedin.com/in/atreya-ghoshal</a></div>
           <div>Shiny App: <a href="https://atreyaghoshal.shinyapps.io/indian_housing_shiny/" target="_blank" rel="noopener">indian_housing_shiny</a></div>
-          <div>Mentis: <a href="https://mentis-chi.vercel.app" target="_blank" rel="noopener">mentis-chi.vercel.app</a></div>
+          <div>Mentis: <a href="https://mentismathematicsfoundation.com" target="_blank" rel="noopener">mentismathematicsfoundation.com</a></div>
         </div>
       </div>
     </section>
@@ -827,45 +826,83 @@
     kapDiv.innerHTML = html;
   }
 
+  /* Conjoint Division Tree: recursive fragmentation of cuboid (L,W,H) into integer cubes */
+  function conjointCubes(lx, ly, lz) {
+    var cubes = [];
+    function split(x, y, z, a, b, c) {
+      if (a <= 0 || b <= 0 || c <= 0) return;
+      var s = Math.min(a, b, c);
+      cubes.push({ x: x, y: y, z: z, s: s });
+      if (a > s) split(x + s, y, z, a - s, b, c);
+      if (b > s) split(x, y + s, z, s, b - s, c);
+      if (c > s) split(x, y, z + s, s, s, c - s);
+    }
+    split(0, 0, 0, lx, ly, lz);
+    return cubes;
+  }
+  var cdtCuboid = [11, 7, 5];
+  var cdtCubes = conjointCubes(cdtCuboid[0], cdtCuboid[1], cdtCuboid[2]);
+  var CUBE_PAL = ['#e9c46a', '#3ecfb2', '#e07a5f', '#7fa1d1', '#f4f1ea'];
+
   function renderSolid() {
     if (mode !== 'solid') return;
     var w = canvas.width = canvas.clientWidth * 1.4;
     var h = canvas.height = 248 * 1.4;
     ctx.clearRect(0, 0, w, h);
-    var verts = [
-      [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
-      [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],
-      [0,0,1.65],[0,0,-1.65]
-    ];
-    var edges = [
-      [0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],
-      [0,4],[1,5],[2,6],[3,7],[4,8],[5,8],[6,8],[7,8],
-      [0,9],[1,9],[2,9],[3,9]
-    ];
-    var cx = w / 2, cy = h / 2, sc = Math.min(w, h) * 0.25;
+
+    var L = cdtCuboid[0], W = cdtCuboid[1], H = cdtCuboid[2];
+    var cx = w / 2, cy = h / 2, sc = Math.min(w, h) * 0.048;
     var ca = Math.cos(solidAngleY), sa = Math.sin(solidAngleY);
     var cb = Math.cos(solidAngleX), sb = Math.sin(solidAngleX);
-    var pts = verts.map(function (v) {
-      var x = v[0] * ca - v[2] * sa;
-      var z = v[0] * sa + v[2] * ca;
-      var y = v[1] * cb - z * sb;
-      var z2 = v[1] * sb + z * cb + 4.2;
-      var p = sc * (3.6 / z2);
-      return [cx + x * p, cy + y * p];
+
+    function proj(px, py, pz) {
+      var x0 = px - L / 2, y0 = py - W / 2, z0 = pz - H / 2;
+      var x = x0 * ca - z0 * sa;
+      var z = x0 * sa + z0 * ca;
+      var y = y0 * cb - z * sb;
+      var z2 = y0 * sb + z * cb + 22;
+      var p = sc * (22 / z2);
+      return [cx + x * p, cy + y * p, z2];
+    }
+
+    var faces = [];
+    var faceDefs = [
+      [[0,0,0],[1,0,0],[1,1,0],[0,1,0], 0.85],
+      [[0,0,1],[0,1,1],[1,1,1],[1,0,1], 1.0],
+      [[0,0,0],[0,1,0],[0,1,1],[0,0,1], 0.72],
+      [[1,0,0],[1,0,1],[1,1,1],[1,1,0], 0.92],
+      [[0,0,0],[0,0,1],[1,0,1],[1,0,0], 0.65],
+      [[0,1,0],[1,1,0],[1,1,1],[0,1,1], 0.78]
+    ];
+
+    cdtCubes.forEach(function (cu, idx) {
+      var col = CUBE_PAL[cu.s % CUBE_PAL.length];
+      faceDefs.forEach(function (fd) {
+        var pts = [0,1,2,3].map(function (k) {
+          var v = fd[k];
+          return proj(cu.x + v[0] * cu.s, cu.y + v[1] * cu.s, cu.z + v[2] * cu.s);
+        });
+        var avgZ = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) * 0.25;
+        faces.push({ pts: pts, z: avgZ, col: col, shade: fd[4], idx: idx });
+      });
     });
-    ctx.strokeStyle = '#3ecfb2';
-    ctx.lineWidth = 2;
-    edges.forEach(function (e) {
+
+    faces.sort(function (a, b) { return b.z - a.z; });
+    faces.forEach(function (f) {
       ctx.beginPath();
-      ctx.moveTo(pts[e[0]][0], pts[e[0]][1]);
-      ctx.lineTo(pts[e[1]][0], pts[e[1]][1]);
+      ctx.moveTo(f.pts[0][0], f.pts[0][1]);
+      for (var i = 1; i < 4; i++) ctx.lineTo(f.pts[i][0], f.pts[i][1]);
+      ctx.closePath();
+      ctx.fillStyle = f.col;
+      ctx.globalAlpha = f.shade;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#10192b';
+      ctx.lineWidth = 1.2;
       ctx.stroke();
     });
-    ctx.fillStyle = '#e9c46a';
-    pts.forEach(function (pt) {
-      ctx.beginPath(); ctx.arc(pt[0], pt[1], 4, 0, Math.PI * 2); ctx.fill();
-    });
-    if (!dragging) solidAngleY += 0.012;
+
+    if (!dragging) solidAngleY += 0.008;
     requestAnimationFrame(renderSolid);
   }
 
@@ -884,9 +921,9 @@
       canvas.hidden = false; kapDiv.hidden = true;
       ctrlDiv.style.display = 'none';
       statsDiv.style.display = 'flex';
-      document.getElementById('st-steps').textContent = '10 vertices';
-      document.getElementById('st-peak').textContent = '20 edges';
-      document.getElementById('st-hover').textContent = 'drag to rotate 3D solid';
+      document.getElementById('st-steps').textContent = 'Cuboid ' + cdtCuboid.join('×');
+      document.getElementById('st-peak').textContent = cdtCubes.length + ' disjoint cubes';
+      document.getElementById('st-hover').textContent = 'drag to rotate 3D fragmentation';
       renderSolid();
     } else {
       canvas.hidden = false; kapDiv.hidden = true;
@@ -939,8 +976,9 @@
       ['y', 'Available commands: whoami, research, patents, housing, mentis, awards, cv, clear']
     ],
     whoami: [
-      ['p', 'Atreya Ghoshal — B.Sc. (Hons.) Mathematics @ Manipal University Jaipur (9.04/10.0 CGPA)'],
-      ['m', '100% TMA Pai Merit Scholar | IIT Madras Data Science Coursework | IELTS 7.5 (CEFR C1)']
+      ['p', 'I am Atreya Ghoshal — a mathematician drawn to the hidden order inside apparent chaos.'],
+      ['m', 'Whether it is parity trees in 3n+1, fixed points in Kaprekar arrays, or fragmenting 3D solids via Conjoint Division Trees, I like turning abstract curiosity into working proofs, physical mechanisms, and open computational tools.'],
+      ['y', 'B.Sc. (Hons.) Mathematics graduate (9.04 CGPA) building toward graduate-level mathematical research, statistical modeling, and accessible proof-oriented education through Mentis.']
     ],
     research: [
       ['y', '3 Peer-Reviewed Manuscripts (Under Peer Review) with Dr. Kalpna Sharma:'],
@@ -959,8 +997,8 @@
       ['y', 'Models: Multiple LM (MAE 79.15L, R² 0.5111), Gamma GLM, rpart, randomForest -> atreyaghoshal.shinyapps.io/indian_housing_shiny']
     ],
     mentis: [
-      ['p', 'Founder & Managing Trustee, Mentis Mathematics Foundation -> mentis-chi.vercel.app'],
-      ['m', 'Democratizing proof-oriented mathematics education & open undergraduate research pipelines.']
+      ['p', 'Founder & Managing Trustee, Mentis Mathematics Foundation -> mentismathematicsfoundation.com'],
+      ['m', 'Democratizing proof-oriented mathematics education & open research pipelines globally.']
     ],
     awards: [
       ['p', '- First Prize (Winner), MATHARENA ’26 (Jesus & Mary College, Delhi University)'],
@@ -1088,7 +1126,7 @@
         'Supports structured mathematical mentorship and 450+ students taught'
       ],
       links: [
-        ['Visit Mentis Platform', 'https://mentis-chi.vercel.app']
+        ['Visit Mentis Platform', 'https://mentismathematicsfoundation.com']
       ]
     }
   };
