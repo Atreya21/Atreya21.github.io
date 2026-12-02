@@ -104,7 +104,7 @@
   .name .serif-it { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--edge); }
   :root[data-theme="dark"] .name .serif-it { color: var(--gold); }
   .name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 4px; }
-  .sticker { font-family: var(--mono); font-size: .82rem; font-weight: 600; background: var(--gold); color: var(--on-gold); border: 2px solid var(--edge); padding: 7px 12px; transform: rotate(-2.5deg); box-shadow: 4px 4px 0 var(--edge); line-height: 1.3; }
+  .sticker { font-family: var(--mono); font-size: .9rem; font-weight: 600; letter-spacing: .01em; line-height: 1.4; background: var(--gold); color: var(--on-gold); border: 2px solid var(--edge); padding: 8px 14px; transform: rotate(-1.5deg); box-shadow: 4px 4px 0 var(--edge); align-self: center; }
 
   .hero { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: 32px; padding-block: 24px 64px; align-items: start; }
   @media (max-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr); } }
@@ -206,18 +206,17 @@
   .pbody .desc { font-size: .92rem; color: var(--muted); }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
   .stack span { font-family: var(--mono); font-size: .68rem; padding: 2px 8px; background: var(--surface-2); border: 1px solid rgba(29,53,87,.25); }
-  .pactions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pactions { position: relative; z-index: 4; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .pactions a, .pactions button { font-family: var(--mono); font-size: .74rem; font-weight: 600; text-decoration: none; padding: 5px 10px; border: 1.5px solid var(--edge); background: var(--surface-2); cursor: pointer; }
   .pactions button.inspect { background: var(--edge); color: #fff; }
   :root[data-theme="dark"] .pactions button.inspect { background: var(--gold); color: #131c2e; }
 
-  .pmore { position: absolute; inset: 0; padding: 18px; background: var(--lab); color: var(--lab-ink); border-top: 2px solid var(--gold); overflow: auto; transform: translateY(102%); transition: transform .36s cubic-bezier(.2,.8,.2,1); }
-  .pcard:hover .pmore, .pcard.open .pmore { transform: none; }
+  .pmore { position: absolute; left: 0; right: 0; top: 0; bottom: 56px; z-index: 3; padding: 18px; background: var(--lab); color: var(--lab-ink); border-bottom: 2px solid var(--gold); overflow: auto; transform: translateY(-102%); transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+  .pcard.open .pmore { transform: none; }
   .pmore h4 { font-family: var(--mono); font-size: .72rem; color: var(--gold); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em; }
   .pmore p { font-size: .86rem; line-height: 1.5; opacity: .94; }
   .pmore ul { margin: 8px 0 0; padding-left: 16px; font-size: .84rem; display: grid; gap: 4px; }
-  .ptoggle { display: none; font-family: var(--mono); font-size: .72rem; border: 1.5px solid var(--edge); background: var(--gold); color: var(--on-gold); padding: 4px 8px; cursor: pointer; align-self: flex-start; }
-  @media (hover: none) { .ptoggle { display: inline-block; } .pcard:hover .pmore { transform: translateY(102%); } }
+  .ptoggle { display: inline-block; font-family: var(--mono); font-size: .72rem; border: 1.5px solid var(--edge); background: var(--gold); color: var(--on-gold); padding: 5px 10px; cursor: pointer; font-weight: 600; }
 
   /* Dedicated Bitmoji Cameo Tile in Work Grid */
   .pslot { position: relative; min-height: 260px; border: 2px dashed var(--edge); background: var(--surface-2); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
@@ -288,10 +287,10 @@
   <div class="tape" aria-label="Academic and research highlights">
     <div class="tape-run">
       <div class="tape-set">
-        <span>9.04/10.0 CGPA <i>▲</i></span><span>100% TMA PAI MERIT SCHOLAR</span><span>2 INDIAN PATENTS PENDING</span><span>3 PEER-REVIEWED MANUSCRIPTS</span><span>250K INDIAN HOUSING RECORDS MODELED (R SHINY) <i>▲</i></span><span>MTTS WORKSHOP MENTOR</span><span>FOUNDER @ MENTIS MATHEMATICS FOUNDATION</span><span>IELTS 7.5 (CEFR C1)</span>
+        <span>B.SC. (HONS.) MATHEMATICS &bull; 9.04/10.0 CGPA <i>▲</i></span><span>100% TMA PAI MERIT SCHOLAR</span><span>1 INDIAN PATENT PUBLISHED (PERPETUAL CALENDAR)</span><span>2 PATENT APPLICATIONS PENDING</span><span>3 PEER-REVIEWED MANUSCRIPTS</span><span>250K HOUSING RECORDS MODELED (R SHINY) <i>▲</i></span><span>MTTS WORKSHOP MENTOR</span><span>FOUNDER @ MENTIS</span><span>IELTS 7.5 (CEFR C1)</span>
       </div>
       <div class="tape-set" aria-hidden="true">
-        <span>9.04/10.0 CGPA <i>▲</i></span><span>100% TMA PAI MERIT SCHOLAR</span><span>2 INDIAN PATENTS PENDING</span><span>3 PEER-REVIEWED MANUSCRIPTS</span><span>250K INDIAN HOUSING RECORDS MODELED (R SHINY) <i>▲</i></span><span>MTTS WORKSHOP MENTOR</span><span>FOUNDER @ MENTIS MATHEMATICS FOUNDATION</span><span>IELTS 7.5 (CEFR C1)</span>
+        <span>B.SC. (HONS.) MATHEMATICS &bull; 9.04/10.0 CGPA <i>▲</i></span><span>100% TMA PAI MERIT SCHOLAR</span><span>1 INDIAN PATENT PUBLISHED (PERPETUAL CALENDAR)</span><span>2 PATENT APPLICATIONS PENDING</span><span>3 PEER-REVIEWED MANUSCRIPTS</span><span>250K HOUSING RECORDS MODELED (R SHINY) <i>▲</i></span><span>MTTS WORKSHOP MENTOR</span><span>FOUNDER @ MENTIS</span><span>IELTS 7.5 (CEFR C1)</span>
       </div>
     </div>
   </div>
@@ -335,7 +334,7 @@
           </figure>
           <div>
             <p class="lede">
-              Undergraduate mathematician &amp; quantitative researcher working on <strong>recursive dynamical systems</strong>, <strong>3D spatial geometry</strong>, and <strong>large-scale R statistical modeling</strong>. Co-author of three peer-reviewed manuscripts with Dr. Kalpna Sharma, inventor on <strong>two Indian patent applications</strong>, and Founder of <strong>Mentis Mathematics Foundation</strong>.
+              Mathematician &amp; quantitative researcher holding a <strong>B.Sc. (Honours) in Mathematics</strong> (9.04/10.0 CGPA, 100% TMA Pai Merit Scholar). Working across <strong>pure &amp; computational mathematics</strong>, <strong>statistical modeling</strong>, <strong>mathematical inventions</strong>, and open educational technology — bridging formal theory with real-world systems.
             </p>
             <div class="cta">
               <a href="Atreya_Ghoshal_Academic_CV.pdf" target="_blank" rel="noopener" class="btn primary">Academic CV (PDF) &darr;</a>
@@ -572,16 +571,21 @@
     <section id="patents">
       <div class="sec-head">
         <h2>Patents &amp; Intellectual Property</h2>
-        <span class="tagline">Indian Patent Office &bull; Applications Pending</span>
+        <span class="tagline">Indian Patent Office &bull; 1 Published &bull; 2 Applications Pending</span>
       </div>
       <div class="pat-grid">
+        <div class="pat-card" style="grid-column: 1 / -1;">
+          <span class="pat-tag" style="background: var(--sage); color: #fff;">PATENT PUBLISHED &bull; MAY 28, 2024 &bull; INPASS 202411041289</span>
+          <h3>Perpetual Monthly Calendar</h3>
+          <p>Developed a mathematical-mechanical mechanism using modular arithmetic for perpetual cyclic calendar computation. Awarded 1st Place Poster at ICFAiSE-2025 (“Infinity Calendar”) and featured in national media including Aaj Tak Bangla, News18 Bangla, Ei Somoy, and Prothom Bangla.</p>
+        </div>
         <div class="pat-card">
-          <span class="pat-tag">PATENT APPLICATION PENDING</span>
+          <span class="pat-tag">APPLICATION PENDING (UNPUBLISHED)</span>
           <h3>Automated System and Method for Optimized 3D Material Block Cutting &amp; Spatial Component Packing Using Recursive Conjoint Division Trees</h3>
           <p>Applies recursive conjoint division tree algorithms to minimize spatial waste and automate multi-component 3D block partitioning.</p>
         </div>
         <div class="pat-card">
-          <span class="pat-tag">PATENT APPLICATION PENDING</span>
+          <span class="pat-tag">APPLICATION PENDING (UNPUBLISHED)</span>
           <h3>Computer-Implemented System and Method for Parametric Classification, Predictive Metric Synthesis, and Combinatorial Morphology of 3D Solids</h3>
           <p>Introduces an Orthogonal Periodic Coordinate Matrix for parametric classification and metric synthesis of three-dimensional solids.</p>
         </div>
@@ -715,19 +719,7 @@
     syncThemeBtn();
   });
 
-  /* 2. Floating Math Artifacts Parallax */
-  var floats = [].slice.call(document.querySelectorAll('.fl'));
-  if (floats.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    addEventListener('pointermove', function (e) {
-      var nx = (e.clientX / innerWidth - 0.5) * 2;
-      var ny = (e.clientY / innerHeight - 0.5) * 2;
-      floats.forEach(function (el) {
-        var d = parseFloat(el.dataset.d || 30);
-        var r = parseFloat(el.dataset.r || 0);
-        el.style.transform = 'translate3d(' + (nx * d).toFixed(1) + 'px,' + (ny * d).toFixed(1) + 'px,0) rotate(' + r + 'deg)';
-      });
-    }, { passive: true });
-  }
+  /* 2. Floating Math Artifacts (static, no cursor shake) */
 
   /* 3. Interactive Portrait Badge Canvas Effect */
   var badgeBox = document.getElementById('badge-media');
@@ -768,7 +760,7 @@
   var statsDiv = document.getElementById('sandbox-stats');
   var seedInput = document.getElementById('seed-input');
   var mode = 'collatz';
-  var seq = [27], hoverIdx = -1, solidAngleX = 0.5, solidAngleY = 0.7, dragging = false, lastPt = null;
+  var seq = [], hoverIdx = -1, solidAngleX = 0.5, solidAngleY = 0.7, dragging = false, lastPt = null;
 
   function collatzSeq(n) {
     var arr = [n], k = 0;
@@ -779,6 +771,7 @@
     }
     return arr;
   }
+  seq = collatzSeq(27);
 
   function renderCollatz() {
     var w = canvas.width = canvas.clientWidth * (devicePixelRatio > 1 ? 1.5 : 1);
@@ -956,9 +949,10 @@
       ['p', '3. Collatz Conjecture via Recursive Sequence Bounds | github.com/Atreya21/collatz-trajectories']
     ],
     patents: [
-      ['y', '2 Indian Patent Applications Pending:'],
-      ['p', '- 3D Material Block Cutting & Spatial Packing via Recursive Conjoint Division Trees'],
-      ['p', '- Parametric Classification & Combinatorial Morphology of 3D Solids (Orthogonal Periodic Coordinate Matrix)']
+      ['y', 'Indian Patent Office — 1 Published + 2 Applications Pending (Unpublished):'],
+      ['p', '1. [PUBLISHED May 28, 2024 | InPASS 202411041289] Perpetual Monthly Calendar'],
+      ['p', '2. [Pending / Unpublished] 3D Material Block Cutting & Spatial Packing via Recursive Conjoint Division Trees'],
+      ['p', '3. [Pending / Unpublished] Parametric Classification & Combinatorial Morphology of 3D Solids']
     ],
     housing: [
       ['p', 'MTTS Indian Housing Study: 250,000 records, 20 states, 42 cities in R/Quarto/Shiny'],

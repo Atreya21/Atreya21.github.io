@@ -21,7 +21,7 @@
   };
 
   var CAMEOS = [
-    { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'thumbs', fx: [0.84, 0.76, 0.22], show: 0.56, scale: 0.96, landing: true },
+    { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'thumbs', fx: [0.84, 0.76, 0.22], show: 0.88, scale: 1.04, landing: true },
     { id: 'terminal', sel: '#terminal .win', kind: 'rise', pic: 'thinking', fx: [0.86, 0.78, 0.65], show: 0.68, scale: 0.95 },
     { id: 'work-slot', sel: '.pslot .pslot-sill', kind: 'rise', pic: 'laptop', fx: [0.5], show: 0.88, scale: 1.08, stay: true },
     { id: 'experience', sel: '#experience .exp-grid > .exp-card:nth-child(2)', kind: 'border', side: 'right', pic: 'wave', at: 0.45, scale: 0.96 },
@@ -166,7 +166,7 @@
       img.decoding = 'async';
       wrap.appendChild(img);
       layer.appendChild(wrap);
-      items.push({ c: c, p: p, wrap: wrap, img: img, cur: 0, target: 0 });
+      items.push({ c: c, p: p, wrap: wrap, img: img, cur: c.landing ? 0.92 : 0, target: c.landing ? 0.96 : 0 });
     });
   }
 
@@ -177,7 +177,7 @@
     items.forEach(function (it) {
       var r = it.p.el.getBoundingClientRect();
       if (it.c.landing) {
-        it.target = sy < 140 ? clamp01(0.35 + sy / 180) : clamp01(1 - (sy - 140) / 280);
+        it.target = sy < 180 ? clamp01(0.96 + sy / 400) : clamp01(1 - (sy - 180) / 260);
       } else if (it.c.stay) {
         it.target = r.top < vh * 0.92 && r.bottom > vh * 0.05 ? 1 : 0;
       } else {
