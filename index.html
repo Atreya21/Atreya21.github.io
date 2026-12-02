@@ -59,6 +59,7 @@
   a { color: inherit; }
   p { margin: 0; }
   button, input { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
   .page { position: relative; overflow-x: clip; }
@@ -287,10 +288,10 @@
   <div class="tape" aria-label="Academic and research highlights">
     <div class="tape-run">
       <div class="tape-set">
-        <span>B.SC. (HONS.) MATHEMATICS &bull; 9.04/10.0 CGPA <i>▲</i></span><span>100% TMA PAI MERIT SCHOLAR</span><span>1 INDIAN PATENT PUBLISHED (PERPETUAL CALENDAR)</span><span>2 PATENT APPLICATIONS PENDING</span><span>3 PEER-REVIEWED MANUSCRIPTS</span><span>250K HOUSING RECORDS MODELED (R SHINY) <i>▲</i></span><span>MTTS WORKSHOP MENTOR</span><span>FOUNDER @ MENTIS</span><span>IELTS 7.5 (CEFR C1)</span>
+        <span>B.SC. (HONS.) MATHEMATICS &bull; 9.04/10.0 CGPA <i>▲</i></span><span>100% MERIT SCHOLAR</span><span>1 INDIAN PATENT PUBLISHED (PERPETUAL CALENDAR)</span><span>2 PATENT APPLICATIONS PENDING</span><span>3 MANUSCRIPTS UNDER PEER REVIEW</span><span>250K HOUSING RECORDS MODELED (R SHINY) <i>▲</i></span><span>MTTS WORKSHOP MENTOR</span><span>FOUNDER @ MENTIS</span><span>IELTS 7.5 (CEFR C1)</span>
       </div>
       <div class="tape-set" aria-hidden="true">
-        <span>B.SC. (HONS.) MATHEMATICS &bull; 9.04/10.0 CGPA <i>▲</i></span><span>100% TMA PAI MERIT SCHOLAR</span><span>1 INDIAN PATENT PUBLISHED (PERPETUAL CALENDAR)</span><span>2 PATENT APPLICATIONS PENDING</span><span>3 PEER-REVIEWED MANUSCRIPTS</span><span>250K HOUSING RECORDS MODELED (R SHINY) <i>▲</i></span><span>MTTS WORKSHOP MENTOR</span><span>FOUNDER @ MENTIS</span><span>IELTS 7.5 (CEFR C1)</span>
+        <span>B.SC. (HONS.) MATHEMATICS &bull; 9.04/10.0 CGPA <i>▲</i></span><span>100% MERIT SCHOLAR</span><span>1 INDIAN PATENT PUBLISHED (PERPETUAL CALENDAR)</span><span>2 PATENT APPLICATIONS PENDING</span><span>3 MANUSCRIPTS UNDER PEER REVIEW</span><span>250K HOUSING RECORDS MODELED (R SHINY) <i>▲</i></span><span>MTTS WORKSHOP MENTOR</span><span>FOUNDER @ MENTIS</span><span>IELTS 7.5 (CEFR C1)</span>
       </div>
     </div>
   </div>
@@ -334,7 +335,7 @@
           </figure>
           <div>
             <p class="lede">
-              Mathematician &amp; quantitative researcher holding a <strong>B.Sc. (Honours) in Mathematics</strong> (9.04/10.0 CGPA, 100% TMA Pai Merit Scholar). Working across <strong>pure &amp; computational mathematics</strong>, <strong>statistical modeling</strong>, <strong>mathematical inventions</strong>, and open educational technology — bridging formal theory with real-world systems.
+              Mathematician &amp; quantitative researcher holding a <strong>B.Sc. (Honours) in Mathematics</strong> (9.04/10.0 CGPA, 100% Merit Scholar). Working across <strong>pure &amp; computational mathematics</strong>, <strong>statistical modeling</strong>, <strong>mathematical inventions</strong>, and open educational technology — bridging formal theory with real-world systems.
             </p>
             <div class="cta">
               <a href="Atreya_Ghoshal_Academic_CV.pdf" target="_blank" rel="noopener" class="btn primary">Academic CV (PDF) &darr;</a>
@@ -356,7 +357,7 @@
           <span>math-sandbox.lab</span>
           <div class="win-tabs" role="tablist">
             <button type="button" class="win-tab active" data-tab="collatz">Collatz Lab</button>
-            <button type="button" class="win-tab" data-tab="kaprekar">Kaprekar 6174</button>
+            <button type="button" class="win-tab" data-tab="kaprekar">Kaprekar's Routine</button>
             <button type="button" class="win-tab" data-tab="solid">Conjoint Division Tree</button>
           </div>
         </div>
@@ -367,6 +368,17 @@
           <button type="button" class="sbtn" data-seed="27">27</button>
           <button type="button" class="sbtn" data-seed="97">97</button>
           <button type="button" class="sbtn" data-seed="837799">837799</button>
+        </div>
+        <div class="sandbox-controls" id="cdt-controls" hidden>
+          <label for="cdt-l">L:</label>
+          <input id="cdt-l" type="number" value="11" min="1" max="28" style="width:54px">
+          <label for="cdt-w">W:</label>
+          <input id="cdt-w" type="number" value="7" min="1" max="28" style="width:54px">
+          <label for="cdt-h">H:</label>
+          <input id="cdt-h" type="number" value="5" min="1" max="28" style="width:54px">
+          <button type="button" class="sbtn run" id="cdt-run">Divide</button>
+          <button type="button" class="sbtn" data-dim="9,6,4">9×6×4</button>
+          <button type="button" class="sbtn" data-dim="12,8,5">12×8×5</button>
         </div>
         <div class="sandbox-stats" id="sandbox-stats">
           <span>Stopping time: <b id="st-steps">111</b></span>
@@ -850,8 +862,10 @@
     var h = canvas.height = 248 * 1.4;
     ctx.clearRect(0, 0, w, h);
 
+    var cdtCtrl = document.getElementById('cdt-controls');
     var L = cdtCuboid[0], W = cdtCuboid[1], H = cdtCuboid[2];
-    var cx = w / 2, cy = h / 2, sc = Math.min(w, h) * 0.048;
+    var maxDim = Math.max(L, W, H, 1);
+    var cx = w / 2, cy = h / 2, sc = (Math.min(w, h) * 0.56) / maxDim;
     var ca = Math.cos(solidAngleY), sa = Math.sin(solidAngleY);
     var cb = Math.cos(solidAngleX), sb = Math.sin(solidAngleX);
 
@@ -860,8 +874,8 @@
       var x = x0 * ca - z0 * sa;
       var z = x0 * sa + z0 * ca;
       var y = y0 * cb - z * sb;
-      var z2 = y0 * sb + z * cb + 22;
-      var p = sc * (22 / z2);
+      var z2 = y0 * sb + z * cb + maxDim * 2.4;
+      var p = sc * ((maxDim * 2.4) / z2);
       return [cx + x * p, cy + y * p, z2];
     }
 
@@ -906,29 +920,69 @@
     requestAnimationFrame(renderSolid);
   }
 
+  function updateCdtStats() {
+    var counts = {};
+    cdtCubes.forEach(function (c) { counts[c.s] = (counts[c.s] || 0) + 1; });
+    var summary = Object.keys(counts).sort(function (a, b) { return b - a; }).map(function (s) {
+      return counts[s] + '×(' + s + '³)';
+    }).join(', ');
+    document.getElementById('st-steps').textContent = 'Cuboid ' + cdtCuboid.join('×');
+    document.getElementById('st-peak').textContent = cdtCubes.length + ' cubes';
+    document.getElementById('st-hover').textContent = summary;
+  }
+
+  function runCdt(l, w, h) {
+    l = Math.max(1, Math.min(28, parseInt(l, 10) || 11));
+    w = Math.max(1, Math.min(28, parseInt(w, 10) || 7));
+    h = Math.max(1, Math.min(28, parseInt(h, 10) || 5));
+    cdtCuboid = [l, w, h];
+    document.getElementById('cdt-l').value = l;
+    document.getElementById('cdt-w').value = w;
+    document.getElementById('cdt-h').value = h;
+    cdtCubes = conjointCubes(l, w, h);
+    updateCdtStats();
+  }
+
+  var seedRunBtn = document.getElementById('seed-run');
+  var seedBtns = [].slice.call(document.querySelectorAll('[data-seed]'));
+  var cdtCtrlEl = document.getElementById('cdt-controls');
+
   function setTab(nextMode) {
     mode = nextMode;
     document.querySelectorAll('.win-tab').forEach(function (b) {
       b.classList.toggle('active', b.dataset.tab === mode);
     });
     if (mode === 'kaprekar') {
-      canvas.hidden = true; kapDiv.hidden = false;
+      canvas.hidden = true;
+      kapDiv.hidden = false;
       statsDiv.style.display = 'none';
-      ctrlDiv.style.display = 'flex';
+      ctrlDiv.hidden = false;
+      cdtCtrlEl.hidden = true;
+      seedRunBtn.textContent = 'Trace';
+      ['3524', '1789', '9812'].forEach(function (v, idx) {
+        if (seedBtns[idx]) { seedBtns[idx].dataset.seed = v; seedBtns[idx].textContent = v; }
+      });
       seedInput.value = '3524';
       renderKaprekar(3524);
     } else if (mode === 'solid') {
-      canvas.hidden = false; kapDiv.hidden = true;
-      ctrlDiv.style.display = 'none';
+      canvas.hidden = false;
+      kapDiv.hidden = true;
+      ctrlDiv.hidden = true;
+      cdtCtrlEl.hidden = false;
       statsDiv.style.display = 'flex';
-      document.getElementById('st-steps').textContent = 'Cuboid ' + cdtCuboid.join('×');
-      document.getElementById('st-peak').textContent = cdtCubes.length + ' disjoint cubes';
-      document.getElementById('st-hover').textContent = 'drag to rotate 3D fragmentation';
+      updateCdtStats();
       renderSolid();
     } else {
-      canvas.hidden = false; kapDiv.hidden = true;
-      ctrlDiv.style.display = 'flex';
+      canvas.hidden = false;
+      kapDiv.hidden = true;
+      ctrlDiv.hidden = false;
+      cdtCtrlEl.hidden = true;
       statsDiv.style.display = 'flex';
+      seedRunBtn.textContent = 'Plot';
+      ['27', '97', '837799'].forEach(function (v, idx) {
+        if (seedBtns[idx]) { seedBtns[idx].dataset.seed = v; seedBtns[idx].textContent = v; }
+      });
+      if (['3524', '1789', '9812'].indexOf(seedInput.value) !== -1) seedInput.value = '27';
       seq = collatzSeq(parseInt(seedInput.value, 10) || 27);
       hoverIdx = -1;
       renderCollatz();
@@ -938,15 +992,24 @@
   document.querySelectorAll('.win-tab').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.dataset.tab); });
   });
-  document.getElementById('seed-run').addEventListener('click', function () {
+  seedRunBtn.addEventListener('click', function () {
     if (mode === 'kaprekar') renderKaprekar(seedInput.value);
     else { seq = collatzSeq(Math.max(1, parseInt(seedInput.value, 10) || 27)); hoverIdx = -1; renderCollatz(); }
   });
-  document.querySelectorAll('[data-seed]').forEach(function (b) {
+  seedBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       seedInput.value = b.dataset.seed;
       if (mode === 'kaprekar') renderKaprekar(seedInput.value);
       else { seq = collatzSeq(parseInt(seedInput.value, 10)); hoverIdx = -1; renderCollatz(); }
+    });
+  });
+  document.getElementById('cdt-run').addEventListener('click', function () {
+    runCdt(document.getElementById('cdt-l').value, document.getElementById('cdt-w').value, document.getElementById('cdt-h').value);
+  });
+  document.querySelectorAll('[data-dim]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.dataset.dim.split(',');
+      runCdt(p[0], p[1], p[2]);
     });
   });
 
@@ -976,12 +1039,12 @@
       ['y', 'Available commands: whoami, research, patents, housing, mentis, awards, cv, clear']
     ],
     whoami: [
-      ['p', 'I am Atreya Ghoshal — a mathematician drawn to the hidden order inside apparent chaos.'],
-      ['m', 'Whether it is parity trees in 3n+1, fixed points in Kaprekar arrays, or fragmenting 3D solids via Conjoint Division Trees, I like turning abstract curiosity into working proofs, physical mechanisms, and open computational tools.'],
-      ['y', 'B.Sc. (Hons.) Mathematics graduate (9.04 CGPA) building toward graduate-level mathematical research, statistical modeling, and accessible proof-oriented education through Mentis.']
+      ['p', 'I am someone who finds genuine joy in looking at a seemingly messy problem and asking: what invariant or hidden structure is quietly governing this?'],
+      ['m', 'For me, mathematics is not a spectator sport or a list of formulas—it is a way of thinking with rigor, curiosity, and imagination. I love moving between abstract proof, geometric intuition, and computation until an idea clicks into place.'],
+      ['y', 'At my core, I am driven by deep mathematical inquiry, continuous learning, and the desire to share that spark of proof-driven discovery with others.']
     ],
     research: [
-      ['y', '3 Peer-Reviewed Manuscripts (Under Peer Review) with Dr. Kalpna Sharma:'],
+      ['y', '3 Research Manuscripts (Under Peer Review) with Dr. Kalpna Sharma:'],
       ['p', '1. Kaprekar Routine for Infinite Digit Arrays — Best Poster (ACS/IOP), ICEWSTEAM 2025 | doi:10.5281/zenodo.15624440'],
       ['p', '2. Solid Analysis: A Unified Theory of 3D Mathematical Structures | github.com/Atreya21/solid-analysis'],
       ['p', '3. Collatz Conjecture via Recursive Sequence Bounds | github.com/Atreya21/collatz-trajectories']

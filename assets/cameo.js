@@ -212,24 +212,34 @@
         it.cur = it.target;
       }
 
-      var targetRx = 0, targetRy = 0;
+      var targetRx = 0, targetRy = 0, targetRz = 0, targetLx = 0, targetLy = 0;
       if (hasPtr && it.cur > 0.1 && !reduce) {
         var b = it.wrap.getBoundingClientRect();
-        if (b.bottom > -40 && b.top < innerHeight + 40) {
-          var cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.35;
-          var nx = Math.max(-1, Math.min(1, (ptrX - cx) / Math.max(180, innerWidth * 0.4)));
-          var ny = Math.max(-1, Math.min(1, (ptrY - cy) / Math.max(180, innerHeight * 0.4)));
-          targetRy = nx * 13;
-          targetRx = -ny * 7;
+        if (b.bottom > -60 && b.top < innerHeight + 60) {
+          var cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.32;
+          var dx = ptrX - cx, dy = ptrY - cy;
+          var dist = Math.hypot(dx, dy);
+          var prox = Math.max(0.25, 1 - dist / 620);
+          var nx = Math.max(-1, Math.min(1, dx / 260));
+          var ny = Math.max(-1, Math.min(1, dy / 240));
+          targetRy = nx * 24 * prox;
+          targetRx = -ny * 12 * prox;
+          targetRz = nx * 6 * prox;
+          targetLx = nx * 10 * prox;
+          targetLy = ny * 5 * prox;
         }
       }
-      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.16;
-      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.16;
-      if (Math.abs(targetRx - it.rx) > 0.05 || Math.abs(targetRy - it.ry) > 0.05) moving = true;
+      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.2;
+      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.2;
+      it.rz = (it.rz || 0) + (targetRz - (it.rz || 0)) * 0.2;
+      it.lx = (it.lx || 0) + (targetLx - (it.lx || 0)) * 0.2;
+      it.ly = (it.ly || 0) + (targetLy - (it.ly || 0)) * 0.2;
+      if (Math.abs(targetRy - it.ry) > 0.05 || Math.abs(targetRx - it.rx) > 0.05 || Math.abs(targetLx - it.lx) > 0.05) moving = true;
 
       var off = (1 - it.cur) * it.p.dist;
-      var tx = it.p.axis === 'x' ? off.toFixed(1) + 'px,0,0' : '0,' + off.toFixed(1) + 'px,0';
-      it.img.style.transform = 'perspective(520px) translate3d(' + tx + ') rotateY(' + it.ry.toFixed(2) + 'deg) rotateX(' + it.rx.toFixed(2) + 'deg)';
+      var tx = (it.p.axis === 'x' ? off + it.lx : it.lx).toFixed(1) + 'px,' + (it.p.axis === 'x' ? it.ly : off + it.ly).toFixed(1) + 'px,0';
+      it.img.style.transformOrigin = '50% 65%';
+      it.img.style.transform = 'perspective(480px) translate3d(' + tx + ') rotateY(' + it.ry.toFixed(2) + 'deg) rotateX(' + it.rx.toFixed(2) + 'deg) rotate(' + it.rz.toFixed(2) + 'deg)';
       it.img.style.opacity = it.p.fade ? it.cur.toFixed(2) : (it.cur > 0.02 ? '1' : '0');
     });
     if (moving && !reduce) raf = requestAnimationFrame(tick);
