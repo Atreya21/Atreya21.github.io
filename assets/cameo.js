@@ -22,12 +22,12 @@
   };
 
   var CAMEOS = [
-    { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'gaze', fx: [0.84, 0.76, 0.22], show: 0.90, scale: 0.88, landing: true },
-    { id: 'terminal', sel: '#terminal .win', kind: 'rise', pic: 'gaze', fx: [0.86, 0.76, 0.5], show: 0.94, scale: 0.54 },
-    { id: 'work-slot', sel: '.pslot .pslot-sill', kind: 'rise', pic: 'gaze', fx: [0.5], show: 0.94, scale: 0.94, stay: true },
+    { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'gaze', fx: [0.84, 0.76, 0.22], show: 0.90, scale: 0.86, landing: true },
+    { id: 'terminal', sel: '#terminal .win', kind: 'rise', pic: 'gaze', fx: [0.86, 0.76, 0.5], show: 0.94, scale: 0.52 },
+    { id: 'work-slot', sel: '.pslot .pslot-sill', kind: 'rise', pic: 'gaze', fx: [0.5], show: 0.94, scale: 0.92, stay: true },
     { id: 'experience', sel: '#experience .exp-grid > .exp-card:nth-child(2)', kind: 'border', side: 'right', pic: 'wave', at: 0.5, scale: 0.85 },
-    { id: 'sit', sel: '#patents .pat-card:nth-child(2), #skills .skill-card:nth-child(2)', kind: 'sit', pic: 'sit', fx: [0.88, 0.14], seat: 0.54, scale: 0.72 },
-    { id: 'contact', sel: '#contact .contact-card', kind: 'rise', pic: 'folder', fx: [0.88, 0.80], show: 0.64, scale: 0.78 }
+    { id: 'sit', sel: '#patents .pat-card:nth-child(2)', kind: 'sit', pic: 'sit', fx: [0.88, 0.14], seat: 0.54, scale: 0.70 },
+    { id: 'contact', sel: '#contact .contact-card', kind: 'rise', pic: 'folder', fx: [0.88, 0.80], show: 0.62, scale: 0.74 }
   ];
 
   var page = document.querySelector('.page') || document.body;
@@ -208,7 +208,7 @@
     if (idx === it.frame) return;
     it.frame = idx;
     var ctx = it.img.getContext('2d');
-    ctx.clearRect(0, 0, ATLAS_TILE, ATLAS_TILE);
+    ctx.globalCompositeOperation = 'copy';
     ctx.drawImage(atlasImg, col * ATLAS_TILE + 2, row * ATLAS_TILE + 2, ATLAS_TILE - 4, ATLAS_TILE - 4, 0, 0, ATLAS_TILE, ATLAS_TILE);
   }
 

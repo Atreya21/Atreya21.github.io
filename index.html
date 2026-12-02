@@ -94,7 +94,8 @@
   .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .top nav { display: flex; flex-wrap: wrap; gap: 4px; }
   .top nav a { font-family: var(--mono); font-size: .8rem; text-decoration: none; padding: 5px 10px; border: 1.5px solid transparent; transition: .15s; }
-  .top nav a:hover { border-color: var(--edge); background: var(--surface); }
+  .top nav a:hover, .top nav a.active { border-color: var(--edge); background: var(--surface); }
+  .top nav a.active { background: var(--gold); color: var(--on-gold); font-weight: 600; }
   .theme-btn { font-family: var(--mono); font-size: .76rem; padding: 5px 10px; background: var(--surface); border: 1.5px solid var(--edge); cursor: pointer; box-shadow: 2px 2px 0 var(--edge); }
   .theme-btn:hover { background: var(--gold); color: var(--on-gold); }
 
@@ -167,8 +168,15 @@
   /* Sections */
   section { padding-block: 0 72px; }
   .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 20px; margin-bottom: 22px; padding-bottom: 10px; border-bottom: 2px solid var(--edge); }
-  #terminal .sec-head { margin-bottom: 68px; }
-  #contact { padding-top: 72px; }
+  #terminal .sec-head { margin-bottom: 108px; }
+  #contact { padding-top: 108px; }
+  .pthumb { height: 78px; background: var(--lab); border-bottom: 2px solid var(--edge); display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; overflow: hidden; }
+  .pthumb svg { height: 58px; width: auto; flex-shrink: 0; }
+  .pthumb-lbl { font-family: var(--mono); font-size: .7rem; color: var(--lab-muted); text-align: right; line-height: 1.4; }
+  .pthumb-lbl b { display: block; color: var(--gold); font-size: .76rem; }
+  .eq-box { background: var(--lab); color: var(--gold); border: 1.5px solid var(--edge); padding: 10px 14px; font-family: var(--mono); font-size: .78rem; line-height: 1.55; overflow-x: auto; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); background: var(--edge); color: #fff; font-family: var(--mono); font-size: .78rem; font-weight: 600; padding: 9px 16px; border: 2px solid var(--gold); box-shadow: 4px 4px 0 #10192b; opacity: 0; pointer-events: none; transition: .2s; z-index: 60; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .sec-head h2 { font-family: var(--display); font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 0; }
   .sec-head .tagline { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
 
@@ -361,6 +369,7 @@
             <button type="button" class="win-tab active" data-tab="collatz">Collatz Lab</button>
             <button type="button" class="win-tab" data-tab="kaprekar">Kaprekar's Routine</button>
             <button type="button" class="win-tab" data-tab="solid">Conjoint Division Tree</button>
+            <button type="button" class="win-tab" data-tab="clt">CLT Simulator</button>
           </div>
         </div>
         <div class="sandbox-controls" id="sandbox-controls">
@@ -381,6 +390,12 @@
           <button type="button" class="sbtn run" id="cdt-run">Divide</button>
           <button type="button" class="sbtn" data-dim="9,6,4">9×6×4</button>
           <button type="button" class="sbtn" data-dim="12,8,5">12×8×5</button>
+        </div>
+        <div class="sandbox-controls" id="clt-controls" hidden>
+          <span>Sample size n:</span>
+          <button type="button" class="sbtn" data-clt="1">n = 1 (Exp)</button>
+          <button type="button" class="sbtn" data-clt="5">n = 5</button>
+          <button type="button" class="sbtn run" data-clt="30">n = 30 (Normal)</button>
         </div>
         <div class="sandbox-stats" id="sandbox-stats">
           <span>Stopping time: <b id="st-steps">111</b></span>
@@ -442,6 +457,10 @@
             <span>shinyapps.io/indian_housing_shiny</span>
             <span class="kind">LIVE R SHINY APP</span>
           </div>
+          <div class="pthumb" aria-hidden="true">
+            <svg viewBox="0 0 180 54"><polyline fill="none" stroke="#3ecfb2" stroke-width="2" points="6,46 32,38 58,40 86,25 114,28 142,14 172,8"/><circle cx="86" cy="25" r="3" fill="#e9c46a"/><circle cx="142" cy="14" r="3" fill="#e07a5f"/><rect x="10" y="10" width="8" height="36" fill="#7fa1d1" opacity=".35"/><rect x="24" y="20" width="8" height="26" fill="#7fa1d1" opacity=".35"/></svg>
+            <div class="pthumb-lbl"><b>R² = 0.5111 &bull; MAE 79.15L</b>250K Records &bull; 42 Cities &bull; Leaflet + GLM</div>
+          </div>
           <div class="pbody">
             <div class="meta">MTTS PROJECT RESEARCH &bull; 250,000 RECORDS &bull; 20 STATES / 42 CITIES</div>
             <h3>Indian Housing Market Empirical Study &amp; R Shiny Explorer</h3>
@@ -471,6 +490,10 @@
             <span>doi:10.5281/zenodo.15624440</span>
             <span class="kind">UNDER PEER REVIEW</span>
           </div>
+          <div class="pthumb" aria-hidden="true">
+            <svg viewBox="0 0 120 54"><path d="M12,28 C28,8 52,8 68,28 C84,48 100,40 108,26" fill="none" stroke="#e9c46a" stroke-width="2"/><circle cx="108" cy="26" r="4" fill="#3ecfb2"/><text x="14" y="46" fill="#93a3c0" font-size="10" font-family="monospace">K(n) -> 6174</text></svg>
+            <div class="pthumb-lbl"><b>Fixed-Point Attractor</b>Base-b Digit Arrays</div>
+          </div>
           <div class="pbody">
             <div class="meta">BEST POSTER AWARD (ACS / IOP) &bull; ICEWSTEAM 2025</div>
             <h3>Kaprekar's Routine for Infinite Digit Arrays</h3>
@@ -498,6 +521,10 @@
             <span class="lights"><i></i><i></i><i></i></span>
             <span>github.com/Atreya21/solid-analysis</span>
             <span class="kind">UNDER PEER REVIEW</span>
+          </div>
+          <div class="pthumb" aria-hidden="true">
+            <svg viewBox="0 0 110 54"><polygon points="32,8 56,18 56,40 32,50 8,40 8,18" fill="#e9c46a" fill-opacity=".28" stroke="#e9c46a" stroke-width="1.6"/><polygon points="62,16 80,24 80,40 62,48 44,40 44,24" fill="#3ecfb2" fill-opacity=".35" stroke="#3ecfb2" stroke-width="1.5"/></svg>
+            <div class="pthumb-lbl"><b>Conjoint Division</b>3D Spatial Morphology</div>
           </div>
           <div class="pbody">
             <div class="meta">BITS PILANI APOGEE TOP 10 &bull; MATHARENA '26 WINNER</div>
@@ -531,6 +558,10 @@
             <span>github.com/Atreya21/collatz-trajectories</span>
             <span class="kind">UNDER PEER REVIEW</span>
           </div>
+          <div class="pthumb" aria-hidden="true">
+            <svg viewBox="0 0 120 54"><polyline fill="none" stroke="#e07a5f" stroke-width="1.8" points="4,44 16,14 26,30 38,8 50,24 64,18 78,34 92,28 112,46"/></svg>
+            <div class="pthumb-lbl"><b>T(n) Parity Orbits</b>Recursive Bounds</div>
+          </div>
           <div class="pbody">
             <div class="meta">DYNAMICAL SYSTEMS &bull; R &amp; PYTHON</div>
             <h3>Collatz Conjecture &amp; Recursive Sequence Bounds</h3>
@@ -557,6 +588,10 @@
             <span class="lights"><i></i><i></i><i></i></span>
             <span>mentismathematicsfoundation.com</span>
             <span class="kind">NON-PROFIT FOUNDATION</span>
+          </div>
+          <div class="pthumb" aria-hidden="true">
+            <svg viewBox="0 0 140 54"><circle cx="24" cy="27" r="14" fill="none" stroke="#3ecfb2" stroke-width="1.8"/><circle cx="62" cy="18" r="8" fill="#e9c46a" fill-opacity=".4" stroke="#e9c46a" stroke-width="1.5"/><circle cx="96" cy="34" r="10" fill="#e07a5f" fill-opacity=".35" stroke="#e07a5f" stroke-width="1.5"/><line x1="38" y1="24" x2="54" y2="20" stroke="#7fa1d1"/><line x1="70" y1="22" x2="86" y2="31" stroke="#7fa1d1"/></svg>
+            <div class="pthumb-lbl"><b>Non-Profit Social Impact</b>Proof-Oriented Education &bull; 450+ Mentored</div>
           </div>
           <div class="pbody">
             <div class="meta">FOUNDER &amp; MANAGING TRUSTEE &bull; NON-PROFIT EDUCATIONAL &amp; SOCIAL IMPACT FOUNDATION</div>
@@ -675,6 +710,7 @@
           <p style="opacity:.9; max-width:46ch;">Available for M.Sc./Ph.D. research discussions, quantitative modeling collaborations, and statistical consulting.</p>
           <div class="cta" style="margin-top:18px;">
             <a href="mailto:atreyaghoshal@gmail.com" class="btn accent">Email Atreya &rarr;</a>
+            <button type="button" class="btn" id="copy-email-btn">Copy Email</button>
             <a href="Atreya_Ghoshal_Academic_CV.pdf" target="_blank" rel="noopener" class="btn">Download CV (PDF)</a>
           </div>
         </div>
@@ -696,6 +732,8 @@
   </footer>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <dialog id="inspect-modal" aria-labelledby="m-title">
   <div class="m-head">
     <span id="m-kind">RESEARCH DOSSIER</span>
@@ -704,6 +742,7 @@
   <div class="m-body">
     <h3 id="m-title"></h3>
     <p id="m-desc"></p>
+    <div class="eq-box" id="m-eq"></div>
     <ul id="m-points"></ul>
     <div class="pactions" id="m-links"></div>
   </div>
@@ -945,9 +984,70 @@
     updateCdtStats();
   }
 
+  var cltN = 30;
+  function renderClt(n) {
+    cltN = n || cltN;
+    var w = canvas.width = canvas.clientWidth * 1.4;
+    var h = canvas.height = 248 * 1.4;
+    ctx.clearRect(0, 0, w, h);
+
+    var trials = 1400, means = [], sum = 0;
+    for (var i = 0; i < trials; i++) {
+      var s = 0;
+      for (var j = 0; j < cltN; j++) s += -Math.log(1 - Math.random());
+      var m = s / cltN;
+      means.push(m);
+      sum += m;
+    }
+    var empMean = sum / trials;
+    var se = 1 / Math.sqrt(cltN);
+    var minX = Math.max(0, 1 - 4 * se), maxX = Math.min(4.5, 1 + 4 * se);
+    if (cltN === 1) { minX = 0; maxX = 4.5; }
+    var bins = 28, counts = new Array(bins).fill(0);
+    means.forEach(function (v) {
+      if (v >= minX && v < maxX) {
+        var b = Math.min(bins - 1, Math.floor(((v - minX) / (maxX - minX)) * bins));
+        counts[b]++;
+      }
+    });
+    var maxC = Math.max.apply(null, counts) || 1;
+    var pad = 28, bw = (w - pad * 2) / bins;
+
+    ctx.fillStyle = 'rgba(62, 207, 178, 0.55)';
+    ctx.strokeStyle = '#3ecfb2';
+    ctx.lineWidth = 1;
+    counts.forEach(function (c, i) {
+      var bh = (c / maxC) * (h - pad * 2);
+      var x = pad + i * bw, y = h - pad - bh;
+      ctx.fillRect(x + 1, y, Math.max(1, bw - 2), bh);
+      ctx.strokeRect(x + 1, y, Math.max(1, bw - 2), bh);
+    });
+
+    if (cltN > 1) {
+      ctx.strokeStyle = '#e9c46a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      var binW = (maxX - minX) / bins;
+      for (var px = 0; px <= 120; px++) {
+        var xv = minX + (px / 120) * (maxX - minX);
+        var pdf = (1 / (se * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((xv - 1) / se, 2));
+        var expectedCount = pdf * binW * trials;
+        var cx = pad + (px / 120) * (w - pad * 2);
+        var cy = h - pad - (expectedCount / maxC) * (h - pad * 2);
+        if (px === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+      }
+      ctx.stroke();
+    }
+
+    document.getElementById('st-steps').textContent = 'n = ' + cltN + ' (1,400 trials)';
+    document.getElementById('st-peak').textContent = 'Mean ' + empMean.toFixed(3) + ' | SE ' + se.toFixed(3);
+    document.getElementById('st-hover').textContent = cltN === 1 ? 'Skewed Exp(1)' : 'Converging to N(1, 1/' + cltN + ')';
+  }
+
   var seedRunBtn = document.getElementById('seed-run');
   var seedBtns = [].slice.call(document.querySelectorAll('[data-seed]'));
   var cdtCtrlEl = document.getElementById('cdt-controls');
+  var cltCtrlEl = document.getElementById('clt-controls');
 
   function setTab(nextMode) {
     mode = nextMode;
@@ -960,6 +1060,7 @@
       statsDiv.style.display = 'none';
       ctrlDiv.hidden = false;
       cdtCtrlEl.hidden = true;
+      cltCtrlEl.hidden = true;
       seedRunBtn.textContent = 'Trace';
       ['3524', '1789', '9812'].forEach(function (v, idx) {
         if (seedBtns[idx]) { seedBtns[idx].dataset.seed = v; seedBtns[idx].textContent = v; }
@@ -971,14 +1072,24 @@
       kapDiv.hidden = true;
       ctrlDiv.hidden = true;
       cdtCtrlEl.hidden = false;
+      cltCtrlEl.hidden = true;
       statsDiv.style.display = 'flex';
       updateCdtStats();
       renderSolid();
+    } else if (mode === 'clt') {
+      canvas.hidden = false;
+      kapDiv.hidden = true;
+      ctrlDiv.hidden = true;
+      cdtCtrlEl.hidden = true;
+      cltCtrlEl.hidden = false;
+      statsDiv.style.display = 'flex';
+      renderClt(cltN);
     } else {
       canvas.hidden = false;
       kapDiv.hidden = true;
       ctrlDiv.hidden = false;
       cdtCtrlEl.hidden = true;
+      cltCtrlEl.hidden = true;
       statsDiv.style.display = 'flex';
       seedRunBtn.textContent = 'Plot';
       ['27', '97', '837799'].forEach(function (v, idx) {
@@ -1012,6 +1123,13 @@
     b.addEventListener('click', function () {
       var p = b.dataset.dim.split(',');
       runCdt(p[0], p[1], p[2]);
+    });
+  });
+  document.querySelectorAll('[data-clt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-clt]').forEach(function (x) { x.classList.remove('run'); });
+      b.classList.add('run');
+      renderClt(parseInt(b.dataset.clt, 10));
     });
   });
 
@@ -1130,6 +1248,7 @@
       kind: 'LIVE R SHINY & QUARTO STUDY',
       title: 'Indian Housing Market Empirical Study (250K Records)',
       desc: 'Comprehensive statistical modeling and interactive geospatial web explorer built in R/RStudio and Quarto.',
+      eq: 'LM: y_hat = b0 + Sum(bj * xj)   |   VIF_j = 1 / (1 - R_j^2)   |   Welch t = (X1 - X2) / sqrt(s1^2/n1 + s2^2/n2)',
       points: [
         'Dataset: 250,000 housing records across 20 Indian states and 42 major cities',
         'Diagnostics: Welch two-sample hypothesis testing, VIF multicollinearity filtering, residual analysis',
@@ -1145,6 +1264,7 @@
       kind: 'MANUSCRIPT UNDER PEER REVIEW',
       title: "Descending Chaos and Ascending Order: Kaprekar's Routine",
       desc: 'Co-authored by Atreya Ghoshal and Dr. Kalpna Sharma. Formulates fixed points and convergence across arbitrary digit lengths.',
+      eq: 'K_b(n) = desc_b(n) - asc_b(n)   |   Fixed Point (b=10, d=4): K_10(6174) = 6174',
       points: [
         'Awarded Best Poster Award (Sponsored by ACS / IOP Publishing) at ICEWSTEAM 2025',
         'Derives analytical expressions for fixed points and cycle behavior in generalized digit arrays',
@@ -1159,6 +1279,7 @@
       kind: 'MANUSCRIPT UNDER PEER REVIEW & 2 PATENTS PENDING',
       title: 'Solid Analysis: A Unified Theory of 3D Mathematical Structures',
       desc: 'Co-authored by Atreya Ghoshal and Dr. Kalpna Sharma. Introduces an Orthogonal Periodic Coordinate Matrix and Conjoint Division Trees.',
+      eq: 'Conjoint Split: C(L,W,H) = Q_s + C(L-s,W,H) + C(s,W-s,H) + C(s,s,H-s),  s = min(L,W,H)',
       points: [
         'Foundation for two pending Indian Patent Applications on 3D block cutting & parametric solid morphology',
         'First Prize (Winner) at MATHARENA ’26, Jesus and Mary College, Delhi University',
@@ -1173,6 +1294,7 @@
       kind: 'MANUSCRIPT UNDER PEER REVIEW',
       title: 'An Analytical Investigation of the Collatz Conjecture',
       desc: 'Co-authored by Atreya Ghoshal and Dr. Kalpna Sharma. Recursive sequence bounds and multi-paradigm dynamical systems.',
+      eq: 'T(n) = n/2 (n even),  (3n+1)/2 (n odd)   |   Stopping Time: sigma(n) = inf { k >= 1 : T^k(n) < n }',
       points: [
         'Analyzes parity stopping-time trajectories and recursive upper/lower sequence bounds',
         'Includes Base-R & Python multi-paradigm simulation suite with interactive HTML trajectory explorer'
@@ -1186,6 +1308,7 @@
       kind: 'NON-PROFIT EDUCATIONAL & SOCIAL IMPACT FOUNDATION',
       title: 'Mentis Mathematics Foundation (Non-Profit)',
       desc: 'Non-profit foundation founded by Atreya Ghoshal to contribute meaningfully to education—helping students overcome the fear of mathematics and democratizing proof-oriented learning globally.',
+      eq: 'Mission: Eliminating Math Anxiety -> Proof-Oriented Intuition -> Open Research Access (450+ Mentored)',
       points: [
         'Non-profit social-impact mission focused on eliminating math anxiety and widening access to rigorous mathematical thinking',
         'Supports structured mentorship, open research pipelines, and 450+ students taught',
@@ -1204,6 +1327,8 @@
       document.getElementById('m-kind').textContent = p.kind;
       document.getElementById('m-title').textContent = p.title;
       document.getElementById('m-desc').textContent = p.desc;
+      var eqEl = document.getElementById('m-eq');
+      if (p.eq) { eqEl.textContent = p.eq; eqEl.hidden = false; } else { eqEl.hidden = true; }
       document.getElementById('m-points').innerHTML = p.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('');
       document.getElementById('m-links').innerHTML = p.links.map(function (l) {
         return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' &rarr;</a>';
@@ -1213,6 +1338,46 @@
   });
   document.getElementById('m-close').addEventListener('click', function () { modal.close(); });
   modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+
+  /* 7. Copy Email Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = 0;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  var copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('atreyaghoshal@gmail.com').then(function () {
+          showToast('Copied atreyaghoshal@gmail.com');
+        }).catch(function () { showToast('Email: atreyaghoshal@gmail.com'); });
+      } else {
+        showToast('Email: atreyaghoshal@gmail.com');
+      }
+    });
+  }
+
+  /* 8. Scroll-Spy Active Nav */
+  var navLinks = [].slice.call(document.querySelectorAll('.top nav a'));
+  var secMap = navLinks.map(function (a) {
+    return { a: a, el: document.querySelector(a.getAttribute('href')) };
+  }).filter(function (s) { return !!s.el; });
+  if (secMap.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          navLinks.forEach(function (a) { a.classList.remove('active'); });
+          var match = secMap.find(function (s) { return s.el === en.target; });
+          if (match) match.a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    secMap.forEach(function (s) { io.observe(s.el); });
+  }
 })();
 </script>
 <script src="assets/cameo.js" defer></script>
