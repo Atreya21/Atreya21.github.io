@@ -1,6 +1,6 @@
-/* Atreya Ghoshal — Scroll-driven 3D Bitmoji Cameos
+/* Atreya Ghoshal — Scroll-driven 3D Bitmoji Cameos (5x5 25-Point Gaze Tracking)
    Anchored cleanly on card/window edges with strict text-collision avoidance,
-   crisp single-frame 3x3 gaze switching, and smooth 3D head-turn tracking. */
+   25-direction head/neck/eyeball gaze tracking, and smooth 3D perspective damping. */
 (function () {
   'use strict';
   var reduce = false;
@@ -11,11 +11,11 @@
     return w <= 700 ? 126 : w < 1200 ? 176 : 206;
   }
 
-  var ATLAS_SRC = 'assets/cameo_gaze_atlas.png?v=3';
-  var ATLAS_TILE = 320;
+  var ATLAS_SRC = 'assets/cameo_gaze_atlas_5x5.png?v=1';
+  var ATLAS_TILE = 240;
 
   var PIC = {
-    gaze:   { gaze: true, w: 320, h: 320 },
+    gaze:   { gaze: true, w: 240, h: 240 },
     sit:    { src: 'assets/cameo_sit.png',    w: 280, h: 560 },
     wave:   { src: 'assets/cameo_wave.png',   w: 406, h: 560 },
     folder: { src: 'assets/cameo_folder.png', w: 375, h: 560 }
@@ -24,9 +24,10 @@
   var CAMEOS = [
     { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'gaze', fx: [0.84, 0.76, 0.22], show: 0.90, scale: 0.86, landing: true },
     { id: 'terminal', sel: '#terminal .win', kind: 'rise', pic: 'gaze', fx: [0.86, 0.76, 0.5], show: 0.94, scale: 0.52 },
+    { id: 'work-left', sel: '#work .pgrid', kind: 'border', side: 'left', pic: 'wave', at: 0.22, scale: 0.82 },
     { id: 'work-slot', sel: '.pslot .pslot-sill', kind: 'rise', pic: 'gaze', fx: [0.5], show: 0.94, scale: 0.92, stay: true },
+    { id: 'patents-right', sel: '#patents .pat-card', kind: 'rise', pic: 'gaze', fx: [0.88, 0.78], show: 0.94, scale: 0.52 },
     { id: 'experience', sel: '#experience .exp-grid > .exp-card:nth-child(2)', kind: 'border', side: 'right', pic: 'wave', at: 0.5, scale: 0.85 },
-    { id: 'sit', sel: '#patents .pat-card:nth-child(2)', kind: 'sit', pic: 'sit', fx: [0.88, 0.14], seat: 0.54, scale: 0.70 },
     { id: 'contact', sel: '#contact .contact-card', kind: 'rise', pic: 'folder', fx: [0.88, 0.80], show: 0.62, scale: 0.74 }
   ];
 
@@ -116,32 +117,20 @@
         var box = { l: x - sz.w / 2, t: R.t - showH, w: sz.w, h: showH };
         if (box.l < 8 || box.l + box.w > vw - 8) continue;
         if (!hits(box.l + sz.w * 0.14, box.t, box.l + box.w - sz.w * 0.14, box.t + box.h - 6)) {
-          return { box: box, axis: 'y', dist: showH, el: el, ref: R };
-        }
-      }
-      return null;
-    }
-
-    if (c.kind === 'sit') {
-      var seatY = sz.h * c.seat;
-      for (var j = 0; j < c.fx.length; j++) {
-        var sx = R.l + R.w * c.fx[j];
-        var sbox = { l: sx - sz.w / 2, t: R.t - seatY, w: sz.w, h: sz.h };
-        if (sbox.l < 8 || sbox.l + sbox.w > vw - 8) continue;
-        if (!hits(sbox.l + sz.w * 0.15, sbox.t, sbox.l + sbox.w - sz.w * 0.15, R.t - 6)) {
-          return { box: sbox, axis: 'y', dist: seatY * 0.45, fade: true, front: true, el: el, ref: R };
+          return { box: box, axis: 'y', dist: showH, dir: 1, el: el, ref: R };
         }
       }
       return null;
     }
 
     if (c.kind === 'border') {
-      if (vw < 1180) return null;
+      if (vw < 1240) return null;
       var showW = sz.w * 0.72;
       var by = R.t + R.h * c.at - sz.h * 0.5;
-      var bbox = { l: vw - showW, t: by, w: showW, h: sz.h };
-      if (hits(bbox.l + 6, bbox.t + 6, bbox.l + bbox.w, bbox.t + bbox.h - 6)) return null;
-      return { box: bbox, axis: 'x', dist: showW, el: el, ref: R };
+      var isLeft = c.side === 'left';
+      var bbox = { l: isLeft ? 0 : vw - showW, t: by, w: showW, h: sz.h };
+      if (hits(bbox.l + 4, bbox.t + 6, bbox.l + bbox.w - 4, bbox.t + bbox.h - 6)) return null;
+      return { box: bbox, axis: 'x', dist: showW, dir: isLeft ? -1 : 1, flip: isLeft, el: el, ref: R };
     }
     return null;
   }
@@ -156,7 +145,7 @@
       if (!p) return;
       var pic = PIC[c.pic];
       var wrap = document.createElement('div');
-      wrap.className = 'cm-clip' + (p.front ? ' cm-front' : '');
+      wrap.className = 'cm-clip';
       wrap.style.cssText = 'left:' + p.box.l + 'px;top:' + p.box.t + 'px;width:' + p.box.w + 'px;height:' + p.box.h + 'px;perspective:520px;';
       var node;
       if (pic.gaze) {
@@ -200,11 +189,11 @@
     }, { passive: true });
   }
 
-  function drawGazeCrisp(it, gx, gy) {
+  function drawGaze5x5(it, gx, gy) {
     if (!atlasReady) return;
-    var col = gx < -0.26 ? 0 : gx > 0.26 ? 2 : 1;
-    var row = gy < -0.26 ? 0 : gy > 0.26 ? 2 : 1;
-    var idx = row * 3 + col;
+    var col = Math.max(0, Math.min(4, Math.round((gx + 1) * 2)));
+    var row = Math.max(0, Math.min(4, Math.round((gy + 1) * 2)));
+    var idx = row * 5 + col;
     if (idx === it.frame) return;
     it.frame = idx;
     var ctx = it.img.getContext('2d');
@@ -233,19 +222,19 @@
         if (b.bottom > -80 && b.top < innerHeight + 80) {
           var cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.4;
           var dx = ptrX - cx, dy = ptrY - cy;
-          targetGx = Math.tanh(dx / 240);
-          targetGy = Math.tanh(dy / 220);
+          targetGx = Math.tanh(dx / 230);
+          targetGy = Math.tanh(dy / 210);
           targetRy = targetGx * 16;
           targetRx = -targetGy * 9;
         }
       }
 
-      it.gx += (targetGx - it.gx) * 0.12;
-      it.gy += (targetGy - it.gy) * 0.12;
-      if (it.gaze) drawGazeCrisp(it, it.gx, it.gy);
+      it.gx += (targetGx - it.gx) * 0.16;
+      it.gy += (targetGy - it.gy) * 0.16;
+      if (it.gaze) drawGaze5x5(it, it.gx, it.gy);
 
-      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.12;
-      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.12;
+      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.16;
+      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.16;
       if (
         Math.abs(targetGx - it.gx) > 0.005 ||
         Math.abs(targetGy - it.gy) > 0.005 ||
@@ -253,10 +242,10 @@
         Math.abs(targetRx - it.rx) > 0.04
       ) moving = true;
 
-      var off = (1 - it.cur) * it.p.dist;
+      var off = (1 - it.cur) * it.p.dist * it.p.dir;
       var tx = it.p.axis === 'x' ? off.toFixed(1) + 'px,0,0' : '0,' + off.toFixed(1) + 'px,0';
       it.img.style.transformOrigin = '50% 80%';
-      it.img.style.transform = 'perspective(520px) translate3d(' + tx + ') rotateY(' + it.ry.toFixed(2) + 'deg) rotateX(' + it.rx.toFixed(2) + 'deg)';
+      it.img.style.transform = 'perspective(520px) translate3d(' + tx + ') rotateY(' + it.ry.toFixed(2) + 'deg) rotateX(' + it.rx.toFixed(2) + 'deg)' + (it.p.flip ? ' scaleX(-1)' : '');
       it.img.style.opacity = it.p.fade ? it.cur.toFixed(2) : (it.cur > 0.02 ? '1' : '0');
     });
     if (moving && !reduce) raf = requestAnimationFrame(tick);
