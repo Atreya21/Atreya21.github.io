@@ -217,7 +217,7 @@
   .pmore h4 { font-family: var(--mono); font-size: .72rem; color: var(--gold); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em; }
   .pmore p { font-size: .86rem; line-height: 1.5; opacity: .94; }
   .pmore ul { margin: 8px 0 0; padding-left: 16px; font-size: .84rem; display: grid; gap: 4px; }
-  .ptoggle { display: inline-block; font-family: var(--mono); font-size: .72rem; border: 1.5px solid var(--edge); background: var(--gold); color: var(--on-gold); padding: 5px 10px; cursor: pointer; font-weight: 600; }
+  .ptoggle { display: inline-block; font-family: var(--mono); font-size: .72rem; border: 1.5px solid #10192b; background: #e9c46a; color: #10192b !important; padding: 5px 10px; cursor: pointer; font-weight: 600; }
 
   /* Dedicated Bitmoji Cameo Tile in Work Grid */
   .pslot { position: relative; min-height: 260px; border: 2px dashed var(--edge); background: var(--surface-2); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
@@ -554,24 +554,24 @@
           <div class="pbar">
             <span class="lights"><i></i><i></i><i></i></span>
             <span>mentismathematicsfoundation.com</span>
-            <span class="kind">LIVE PLATFORM</span>
+            <span class="kind">NON-PROFIT FOUNDATION</span>
           </div>
           <div class="pbody">
-            <div class="meta">FOUNDER &amp; MANAGING TRUSTEE &bull; MENTIS MATHEMATICS FOUNDATION</div>
-            <h3>Mentis — Proof-Oriented Mathematics &amp; Research Pipeline</h3>
-            <p class="desc">Full-stack educational platform built to democratize proof-oriented mathematics, undergraduate research mentorship, and structured learning pipelines globally.</p>
-            <div class="stack"><span>Full-Stack Web</span><span>PostgreSQL</span><span>SMTP / Gmail API</span><span>Vercel &amp; Render</span></div>
+            <div class="meta">FOUNDER &amp; MANAGING TRUSTEE &bull; NON-PROFIT EDUCATIONAL &amp; SOCIAL IMPACT FOUNDATION</div>
+            <h3>Mentis Mathematics Foundation — Eliminating Math Fear &amp; Open Learning</h3>
+            <p class="desc">Non-profit foundation created to contribute meaningfully to education and social impact—helping students overcome the fear of mathematics, democratizing proof-oriented learning, and mentoring learners globally.</p>
+            <div class="stack"><span>Non-Profit Foundation</span><span>Social Impact</span><span>Full-Stack Web</span><span>PostgreSQL</span></div>
             <div class="pactions">
               <a href="https://mentismathematicsfoundation.com" target="_blank" rel="noopener">Visit Mentis &rarr;</a>
               <button type="button" class="inspect" data-proj="mentis">Inspect</button>
               <button type="button" class="ptoggle">Details</button>
             </div>
             <div class="pmore">
-              <h4>Architecture &amp; Mission</h4>
-              <p>Production web platform supporting student registration, verification emails, and open proof-writing resources.</p>
+              <h4>Social Impact &amp; Mission</h4>
+              <p>A non-profit initiative tackling math anxiety and educational access through guided, proof-oriented learning.</p>
               <ul>
-                <li>Secured API architecture with role-gated authentication &amp; live health monitoring</li>
-                <li>Supports 450+ mentored students and open undergraduate research initiatives</li>
+                <li>Helps students build confidence and overcome the fear of mathematics from first principles</li>
+                <li>Mentored 450+ students and built open undergraduate research &amp; learning pipelines</li>
               </ul>
             </div>
           </div>
@@ -1039,9 +1039,9 @@
       ['y', 'Available commands: whoami, research, patents, housing, mentis, awards, cv, clear']
     ],
     whoami: [
-      ['p', 'I am someone who finds genuine joy in looking at a seemingly messy problem and asking: what invariant or hidden structure is quietly governing this?'],
-      ['m', 'For me, mathematics is not a spectator sport or a list of formulas—it is a way of thinking with rigor, curiosity, and imagination. I love moving between abstract proof, geometric intuition, and computation until an idea clicks into place.'],
-      ['y', 'At my core, I am driven by deep mathematical inquiry, continuous learning, and the desire to share that spark of proof-driven discovery with others.']
+      ['p', 'I am someone who finds genuine joy in looking at a seemingly messy problem—whether in pure mathematics or real-world data—and asking: what invariant, distribution, or hidden structure is quietly governing this?'],
+      ['m', 'For me, Mathematics and Statistics are two sides of the same lens: rigorous deductive proof gives structure to ideas, while statistical inference and probabilistic modeling uncover truth under uncertainty. Moving between theory, geometry, and data until an insight clicks is what excites me most.'],
+      ['y', 'At my core, I am driven by deep mathematical and statistical inquiry, a commitment to educational equity, and the desire to share the beauty of quantitative thinking without fear.']
     ],
     research: [
       ['y', '3 Research Manuscripts (Under Peer Review) with Dr. Kalpna Sharma:'],
@@ -1060,8 +1060,8 @@
       ['y', 'Models: Multiple LM (MAE 79.15L, R² 0.5111), Gamma GLM, rpart, randomForest -> atreyaghoshal.shinyapps.io/indian_housing_shiny']
     ],
     mentis: [
-      ['p', 'Founder & Managing Trustee, Mentis Mathematics Foundation -> mentismathematicsfoundation.com'],
-      ['m', 'Democratizing proof-oriented mathematics education & open research pipelines globally.']
+      ['p', 'Founder & Managing Trustee, Mentis Mathematics Foundation (Non-Profit) -> mentismathematicsfoundation.com'],
+      ['m', 'A non-profit social-impact foundation helping students overcome the fear of mathematics and democratizing proof-oriented learning globally.']
     ],
     awards: [
       ['p', '- First Prize (Winner), MATHARENA ’26 (Jesus & Mary College, Delhi University)'],
@@ -1181,15 +1181,16 @@
       ]
     },
     mentis: {
-      kind: 'LIVE EDUCATIONAL PLATFORM',
-      title: 'Mentis Mathematics Foundation',
-      desc: 'Founded by Atreya Ghoshal to democratize proof-oriented mathematics education and undergraduate research pipelines.',
+      kind: 'NON-PROFIT EDUCATIONAL & SOCIAL IMPACT FOUNDATION',
+      title: 'Mentis Mathematics Foundation (Non-Profit)',
+      desc: 'Non-profit foundation founded by Atreya Ghoshal to contribute meaningfully to education—helping students overcome the fear of mathematics and democratizing proof-oriented learning globally.',
       points: [
-        'Live full-stack platform with user accounts, password reset & Gmail API notification pipeline',
-        'Supports structured mathematical mentorship and 450+ students taught'
+        'Non-profit social-impact mission focused on eliminating math anxiety and widening access to rigorous mathematical thinking',
+        'Supports structured mentorship, open research pipelines, and 450+ students taught',
+        'Live full-stack platform with verified account workflows and educational resources'
       ],
       links: [
-        ['Visit Mentis Platform', 'https://mentismathematicsfoundation.com']
+        ['Visit Mentis Foundation', 'https://mentismathematicsfoundation.com']
       ]
     }
   };

@@ -1,6 +1,6 @@
-/* Atreya Ghoshal — Scroll-driven 3D Bitmoji Cameos
-   Each pose pops out from behind a card/section edge or peeks in from the screen border,
-   driven smoothly by scroll position with automatic text-collision avoidance and a toggle. */
+/* Atreya Ghoshal — Scroll-driven 3D Bitmoji Cameos with Gaze-Atlas Head & Eye Tracking
+   Peeking cameos use a 3x3 directional 3D sprite atlas (neck + head + eye gaze) rendered onto
+   <canvas> so they literally turn and look at the cursor, combined with smooth 3D tilt/lean. */
 (function () {
   'use strict';
   var reduce = false;
@@ -11,19 +11,20 @@
     return w <= 700 ? 132 : w < 1200 ? 186 : 218;
   }
 
+  var ATLAS_SRC = 'assets/cameo_gaze_atlas.png';
+  var ATLAS_TILE = 320;
+
   var PIC = {
-    thumbs:   { src: 'assets/cameo_peek_thumbs.png', w: 513, h: 560 },
-    thinking: { src: 'assets/cameo_thinking.png',    w: 439, h: 560 },
-    laptop:   { src: 'assets/cameo_laptop.png',      w: 463, h: 560 },
-    sit:      { src: 'assets/cameo_sit.png',         w: 280, h: 560 },
-    wave:     { src: 'assets/cameo_wave.png',        w: 406, h: 560 },
-    folder:   { src: 'assets/cameo_folder.png',      w: 375, h: 560 }
+    gaze:   { gaze: true, w: 320, h: 320 },
+    sit:    { src: 'assets/cameo_sit.png',    w: 280, h: 560 },
+    wave:   { src: 'assets/cameo_wave.png',   w: 406, h: 560 },
+    folder: { src: 'assets/cameo_folder.png', w: 375, h: 560 }
   };
 
   var CAMEOS = [
-    { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'thumbs', fx: [0.84, 0.76, 0.22], show: 0.88, scale: 1.04, landing: true },
-    { id: 'terminal', sel: '#terminal .win', kind: 'rise', pic: 'thinking', fx: [0.86, 0.78, 0.65], show: 0.68, scale: 0.95 },
-    { id: 'work-slot', sel: '.pslot .pslot-sill', kind: 'rise', pic: 'laptop', fx: [0.5], show: 0.88, scale: 1.08, stay: true },
+    { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'gaze', fx: [0.84, 0.76, 0.22], show: 0.92, scale: 0.92, landing: true },
+    { id: 'terminal', sel: '#terminal .win', kind: 'rise', pic: 'gaze', fx: [0.86, 0.78, 0.65], show: 0.92, scale: 0.90 },
+    { id: 'work-slot', sel: '.pslot .pslot-sill', kind: 'rise', pic: 'gaze', fx: [0.5], show: 0.95, scale: 0.98, stay: true },
     { id: 'experience', sel: '#experience .exp-grid > .exp-card:nth-child(2)', kind: 'border', side: 'right', pic: 'wave', at: 0.45, scale: 0.96 },
     { id: 'sit', sel: '#patents .pat-card, #skills .skill-card, #contact .contact-card', kind: 'sit', pic: 'sit', fx: [0.92, 0.88, 0.1], seat: 0.56, scale: 0.84 },
     { id: 'contact', sel: '#contact .contact-head h2', kind: 'beside', pic: 'folder', scale: 1.05 }
@@ -40,6 +41,11 @@
   toggle.className = 'cm-toggle';
   toggle.setAttribute('aria-label', 'Toggle interactive bitmoji guide');
   document.body.appendChild(toggle);
+
+  var atlasImg = new Image();
+  var atlasReady = false;
+  atlasImg.onload = function () { atlasReady = true; kick(); };
+  atlasImg.src = ATLAS_SRC;
 
   var blockers = [];
   function pr() { return page.getBoundingClientRect(); }
@@ -87,7 +93,8 @@
 
   function picSize(c) {
     var pic = PIC[c.pic], h = baseH() * c.scale;
-    return { w: (pic.w / 560) * h, h: (pic.h / 560) * h };
+    var ratio = pic.gaze ? 1 : (pic.w / 560);
+    return pic.gaze ? { w: h, h: h } : { w: ratio * h, h: (pic.h / 560) * h };
   }
 
   function place(c) {
@@ -156,17 +163,26 @@
     CAMEOS.forEach(function (c) {
       var p = place(c);
       if (!p) return;
+      var pic = PIC[c.pic];
       var wrap = document.createElement('div');
       wrap.className = 'cm-clip' + (p.front ? ' cm-front' : '');
-      wrap.style.cssText = 'left:' + p.box.l + 'px;top:' + p.box.t + 'px;width:' + p.box.w + 'px;height:' + p.box.h + 'px;';
-      var img = document.createElement('img');
-      img.src = PIC[c.pic].src;
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      wrap.appendChild(img);
+      wrap.style.cssText = 'left:' + p.box.l + 'px;top:' + p.box.t + 'px;width:' + p.box.w + 'px;height:' + p.box.h + 'px;perspective:500px;';
+      var node;
+      if (pic.gaze) {
+        node = document.createElement('canvas');
+        node.width = ATLAS_TILE;
+        node.height = ATLAS_TILE;
+        node.style.cssText = 'display:block;width:100%;height:auto;will-change:transform,opacity;filter:drop-shadow(0 6px 10px rgba(16,25,43,.22));';
+      } else {
+        node = document.createElement('img');
+        node.src = pic.src;
+        node.alt = '';
+        node.loading = 'lazy';
+        node.decoding = 'async';
+      }
+      wrap.appendChild(node);
       layer.appendChild(wrap);
-      items.push({ c: c, p: p, wrap: wrap, img: img, cur: c.landing ? 0.92 : 0, target: c.landing ? 0.96 : 0 });
+      items.push({ c: c, p: p, wrap: wrap, img: node, gaze: !!pic.gaze, frame: -1, cur: c.landing ? 0.92 : 0, target: c.landing ? 0.96 : 0 });
     });
   }
 
@@ -198,6 +214,16 @@
     }, { passive: true });
   }
 
+  function drawGaze(it, col, row) {
+    if (!atlasReady) return;
+    var idx = row * 3 + col;
+    if (idx === it.frame) return;
+    it.frame = idx;
+    var ctx = it.img.getContext('2d');
+    ctx.clearRect(0, 0, ATLAS_TILE, ATLAS_TILE);
+    ctx.drawImage(atlasImg, col * ATLAS_TILE, row * ATLAS_TILE, ATLAS_TILE, ATLAS_TILE, 0, 0, ATLAS_TILE, ATLAS_TILE);
+  }
+
   var raf = 0;
   function tick() {
     raf = 0;
@@ -213,32 +239,38 @@
       }
 
       var targetRx = 0, targetRy = 0, targetRz = 0, targetLx = 0, targetLy = 0;
+      var gazeCol = 1, gazeRow = 1;
       if (hasPtr && it.cur > 0.1 && !reduce) {
         var b = it.wrap.getBoundingClientRect();
         if (b.bottom > -60 && b.top < innerHeight + 60) {
-          var cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.32;
+          var cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.35;
           var dx = ptrX - cx, dy = ptrY - cy;
           var dist = Math.hypot(dx, dy);
-          var prox = Math.max(0.25, 1 - dist / 620);
-          var nx = Math.max(-1, Math.min(1, dx / 260));
-          var ny = Math.max(-1, Math.min(1, dy / 240));
-          targetRy = nx * 24 * prox;
-          targetRx = -ny * 12 * prox;
-          targetRz = nx * 6 * prox;
-          targetLx = nx * 10 * prox;
-          targetLy = ny * 5 * prox;
+          var prox = Math.max(0.3, 1 - dist / 650);
+          var nx = Math.max(-1, Math.min(1, dx / 220));
+          var ny = Math.max(-1, Math.min(1, dy / 200));
+          gazeCol = nx < -0.22 ? 0 : nx > 0.22 ? 2 : 1;
+          gazeRow = ny < -0.22 ? 0 : ny > 0.22 ? 2 : 1;
+          targetRy = nx * 20 * prox;
+          targetRx = -ny * 10 * prox;
+          targetRz = nx * 5 * prox;
+          targetLx = nx * 12 * prox;
+          targetLy = ny * 6 * prox;
         }
       }
-      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.2;
-      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.2;
-      it.rz = (it.rz || 0) + (targetRz - (it.rz || 0)) * 0.2;
-      it.lx = (it.lx || 0) + (targetLx - (it.lx || 0)) * 0.2;
-      it.ly = (it.ly || 0) + (targetLy - (it.ly || 0)) * 0.2;
+
+      if (it.gaze) drawGaze(it, gazeCol, gazeRow);
+
+      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.22;
+      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.22;
+      it.rz = (it.rz || 0) + (targetRz - (it.rz || 0)) * 0.22;
+      it.lx = (it.lx || 0) + (targetLx - (it.lx || 0)) * 0.22;
+      it.ly = (it.ly || 0) + (targetLy - (it.ly || 0)) * 0.22;
       if (Math.abs(targetRy - it.ry) > 0.05 || Math.abs(targetRx - it.rx) > 0.05 || Math.abs(targetLx - it.lx) > 0.05) moving = true;
 
       var off = (1 - it.cur) * it.p.dist;
       var tx = (it.p.axis === 'x' ? off + it.lx : it.lx).toFixed(1) + 'px,' + (it.p.axis === 'x' ? it.ly : off + it.ly).toFixed(1) + 'px,0';
-      it.img.style.transformOrigin = '50% 65%';
+      it.img.style.transformOrigin = '50% 70%';
       it.img.style.transform = 'perspective(480px) translate3d(' + tx + ') rotateY(' + it.ry.toFixed(2) + 'deg) rotateX(' + it.rx.toFixed(2) + 'deg) rotate(' + it.rz.toFixed(2) + 'deg)';
       it.img.style.opacity = it.p.fade ? it.cur.toFixed(2) : (it.cur > 0.02 ? '1' : '0');
     });
