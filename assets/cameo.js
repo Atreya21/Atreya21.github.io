@@ -1,6 +1,6 @@
-/* Atreya Ghoshal — Scroll-driven 3D Bitmoji Cameos with Continuous Bilinear Gaze Tracking
-   Peeking cameos use bilinear 4-frame blending across the 3x3 gaze atlas on <canvas>
-   combined with smooth 3D perspective tilt/lean for fluid 360-degree cursor tracking. */
+/* Atreya Ghoshal — Scroll-driven 3D Bitmoji Cameos
+   Anchored cleanly on card/window edges with strict text-collision avoidance,
+   crisp single-frame 3x3 gaze switching, and smooth 3D head-turn tracking. */
 (function () {
   'use strict';
   var reduce = false;
@@ -8,10 +8,10 @@
 
   function baseH() {
     var w = innerWidth;
-    return w <= 700 ? 132 : w < 1200 ? 186 : 218;
+    return w <= 700 ? 126 : w < 1200 ? 176 : 206;
   }
 
-  var ATLAS_SRC = 'assets/cameo_gaze_atlas.png?v=2';
+  var ATLAS_SRC = 'assets/cameo_gaze_atlas.png?v=3';
   var ATLAS_TILE = 320;
 
   var PIC = {
@@ -22,12 +22,12 @@
   };
 
   var CAMEOS = [
-    { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'gaze', fx: [0.84, 0.76, 0.22], show: 0.94, scale: 0.92, landing: true },
-    { id: 'terminal', sel: '#terminal .win', kind: 'rise', pic: 'gaze', fx: [0.86, 0.78, 0.65], show: 0.94, scale: 0.90 },
-    { id: 'work-slot', sel: '.pslot .pslot-sill', kind: 'rise', pic: 'gaze', fx: [0.5], show: 0.96, scale: 0.98, stay: true },
-    { id: 'experience', sel: '#experience .exp-grid > .exp-card:nth-child(2)', kind: 'border', side: 'right', pic: 'wave', at: 0.45, scale: 0.96 },
-    { id: 'sit', sel: '#patents .pat-card, #skills .skill-card, #contact .contact-card', kind: 'sit', pic: 'sit', fx: [0.92, 0.88, 0.12], seat: 0.56, scale: 0.84 },
-    { id: 'contact', sel: '#contact .contact-card', kind: 'rise', pic: 'folder', fx: [0.88, 0.78], show: 0.78, scale: 0.95 }
+    { id: 'hero-sandbox', sel: '#sandbox-win', kind: 'rise', pic: 'gaze', fx: [0.84, 0.76, 0.22], show: 0.90, scale: 0.88, landing: true },
+    { id: 'terminal', sel: '#terminal .win', kind: 'rise', pic: 'gaze', fx: [0.86, 0.76, 0.5], show: 0.94, scale: 0.54 },
+    { id: 'work-slot', sel: '.pslot .pslot-sill', kind: 'rise', pic: 'gaze', fx: [0.5], show: 0.94, scale: 0.94, stay: true },
+    { id: 'experience', sel: '#experience .exp-grid > .exp-card:nth-child(2)', kind: 'border', side: 'right', pic: 'wave', at: 0.5, scale: 0.85 },
+    { id: 'sit', sel: '#patents .pat-card:nth-child(2), #skills .skill-card:nth-child(2)', kind: 'sit', pic: 'sit', fx: [0.88, 0.14], seat: 0.54, scale: 0.72 },
+    { id: 'contact', sel: '#contact .contact-card', kind: 'rise', pic: 'folder', fx: [0.88, 0.80], show: 0.64, scale: 0.78 }
   ];
 
   var page = document.querySelector('.page') || document.body;
@@ -66,14 +66,14 @@
       var rs = r.getClientRects();
       for (var i = 0; i < rs.length; i++) {
         if (rs[i].width > 1) {
-          out.push([rs[i].left - p.left - 4, rs[i].top - p.top - 4, rs[i].right - p.left + 4, rs[i].bottom - p.top + 4]);
+          out.push([rs[i].left - p.left - 6, rs[i].top - p.top - 6, rs[i].right - p.left + 6, rs[i].bottom - p.top + 6]);
         }
       }
     }
-    page.querySelectorAll('input, button, .badge, canvas, .pcard, .pat-card, .exp-card').forEach(function (e) {
+    page.querySelectorAll('input, button, .badge, canvas, .pcard, .pat-card, .exp-card, .skill-card, .sec-head').forEach(function (e) {
       if (e.closest('.cm-layer')) return;
       var b = e.getBoundingClientRect();
-      if (b.width) out.push([b.left - p.left, b.top - p.top, b.right - p.left, b.bottom - p.top]);
+      if (b.width) out.push([b.left - p.left - 2, b.top - p.top - 2, b.right - p.left + 2, b.bottom - p.top + 2]);
     });
     blockers = out;
   }
@@ -93,21 +93,19 @@
 
   function picSize(c) {
     var pic = PIC[c.pic], h = baseH() * c.scale;
-    var ratio = pic.gaze ? 1 : (pic.w / 560);
-    return pic.gaze ? { w: h, h: h } : { w: ratio * h, h: (pic.h / 560) * h };
+    return pic.gaze ? { w: h, h: h } : { w: (pic.w / 560) * h, h: (pic.h / 560) * h };
   }
 
   function place(c) {
     var els = document.querySelectorAll(c.sel);
     for (var i = 0; i < els.length; i++) {
-      var res = placeOne(c, els[i], false);
+      var res = placeOne(c, els[i]);
       if (res) return res;
     }
-    if (els.length) return placeOne(c, els[0], true);
     return null;
   }
 
-  function placeOne(c, el, ignoreHits) {
+  function placeOne(c, el) {
     var R = rectOf(el), sz = picSize(c), vw = innerWidth;
     if (R.w < 40) return null;
 
@@ -115,8 +113,9 @@
       var showH = sz.h * c.show;
       for (var i = 0; i < c.fx.length; i++) {
         var x = R.l + R.w * c.fx[i];
-        var box = { l: Math.max(8, Math.min(vw - sz.w - 8, x - sz.w / 2)), t: R.t - showH, w: sz.w, h: showH };
-        if (ignoreHits || !hits(box.l + sz.w * 0.14, box.t, box.l + box.w - sz.w * 0.14, box.t + box.h - 4)) {
+        var box = { l: x - sz.w / 2, t: R.t - showH, w: sz.w, h: showH };
+        if (box.l < 8 || box.l + box.w > vw - 8) continue;
+        if (!hits(box.l + sz.w * 0.14, box.t, box.l + box.w - sz.w * 0.14, box.t + box.h - 6)) {
           return { box: box, axis: 'y', dist: showH, el: el, ref: R };
         }
       }
@@ -127,8 +126,9 @@
       var seatY = sz.h * c.seat;
       for (var j = 0; j < c.fx.length; j++) {
         var sx = R.l + R.w * c.fx[j];
-        var sbox = { l: Math.max(8, Math.min(vw - sz.w - 8, sx - sz.w / 2)), t: R.t - seatY, w: sz.w, h: sz.h };
-        if (ignoreHits || !hits(sbox.l + sz.w * 0.15, sbox.t, sbox.l + sbox.w - sz.w * 0.15, R.t - 4)) {
+        var sbox = { l: sx - sz.w / 2, t: R.t - seatY, w: sz.w, h: sz.h };
+        if (sbox.l < 8 || sbox.l + sbox.w > vw - 8) continue;
+        if (!hits(sbox.l + sz.w * 0.15, sbox.t, sbox.l + sbox.w - sz.w * 0.15, R.t - 6)) {
           return { box: sbox, axis: 'y', dist: seatY * 0.45, fade: true, front: true, el: el, ref: R };
         }
       }
@@ -136,14 +136,12 @@
     }
 
     if (c.kind === 'border') {
-      if (vw < 700) return null;
+      if (vw < 1180) return null;
       var showW = sz.w * 0.72;
       var by = R.t + R.h * c.at - sz.h * 0.5;
       var bbox = { l: vw - showW, t: by, w: showW, h: sz.h };
-      if (ignoreHits || !hits(bbox.l + 8, bbox.t + 8, bbox.l + bbox.w, bbox.t + bbox.h - 8)) {
-        return { box: bbox, axis: 'x', dist: showW, el: el, ref: R };
-      }
-      return null;
+      if (hits(bbox.l + 6, bbox.t + 6, bbox.l + bbox.w, bbox.t + bbox.h - 6)) return null;
+      return { box: bbox, axis: 'x', dist: showW, el: el, ref: R };
     }
     return null;
   }
@@ -175,7 +173,7 @@
       }
       wrap.appendChild(node);
       layer.appendChild(wrap);
-      items.push({ c: c, p: p, wrap: wrap, img: node, gaze: !!pic.gaze, gx: 0, gy: 0, lastGx: -9, lastGy: -9, cur: c.landing ? 0.94 : 0, target: c.landing ? 0.98 : 0 });
+      items.push({ c: c, p: p, wrap: wrap, img: node, gaze: !!pic.gaze, gx: 0, gy: 0, frame: -1, cur: c.landing ? 0.94 : 0, target: c.landing ? 0.98 : 0 });
     });
   }
 
@@ -202,36 +200,16 @@
     }, { passive: true });
   }
 
-  function drawGazeSmooth(it, gx, gy) {
+  function drawGazeCrisp(it, gx, gy) {
     if (!atlasReady) return;
-    if (Math.abs(gx - it.lastGx) < 0.008 && Math.abs(gy - it.lastGy) < 0.008) return;
-    it.lastGx = gx;
-    it.lastGy = gy;
-
-    var fx = Math.max(0, Math.min(2, gx + 1));
-    var fy = Math.max(0, Math.min(2, gy + 1));
-    var c0 = Math.min(1, Math.floor(fx));
-    var r0 = Math.min(1, Math.floor(fy));
-    var c1 = c0 + 1;
-    var r1 = r0 + 1;
-    var tx = fx - c0;
-    var ty = fy - r0;
-
+    var col = gx < -0.26 ? 0 : gx > 0.26 ? 2 : 1;
+    var row = gy < -0.26 ? 0 : gy > 0.26 ? 2 : 1;
+    var idx = row * 3 + col;
+    if (idx === it.frame) return;
+    it.frame = idx;
     var ctx = it.img.getContext('2d');
     ctx.clearRect(0, 0, ATLAS_TILE, ATLAS_TILE);
-    var pads = [
-      [c0, r0, (1 - tx) * (1 - ty)],
-      [c1, r0, tx * (1 - ty)],
-      [c0, r1, (1 - tx) * ty],
-      [c1, r1, tx * ty]
-    ];
-    pads.forEach(function (p) {
-      if (p[2] > 0.02) {
-        ctx.globalAlpha = p[2];
-        ctx.drawImage(atlasImg, p[0] * ATLAS_TILE + 2, p[1] * ATLAS_TILE + 2, ATLAS_TILE - 4, ATLAS_TILE - 4, 0, 0, ATLAS_TILE, ATLAS_TILE);
-      }
-    });
-    ctx.globalAlpha = 1;
+    ctx.drawImage(atlasImg, col * ATLAS_TILE + 2, row * ATLAS_TILE + 2, ATLAS_TILE - 4, ATLAS_TILE - 4, 0, 0, ATLAS_TILE, ATLAS_TILE);
   }
 
   var raf = 0;
@@ -249,44 +227,36 @@
       }
 
       var targetGx = 0, targetGy = 0;
-      var targetRx = 0, targetRy = 0, targetRz = 0, targetLx = 0, targetLy = 0;
+      var targetRx = 0, targetRy = 0;
       if (hasPtr && it.cur > 0.08 && !reduce) {
         var b = it.wrap.getBoundingClientRect();
         if (b.bottom > -80 && b.top < innerHeight + 80) {
-          var cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.35;
+          var cx = b.left + b.width * 0.5, cy = b.top + b.height * 0.4;
           var dx = ptrX - cx, dy = ptrY - cy;
-          var dist = Math.hypot(dx, dy);
-          var prox = Math.max(0.35, 1 - dist / 680);
           targetGx = Math.tanh(dx / 240);
           targetGy = Math.tanh(dy / 220);
-          targetRy = targetGx * 22 * prox;
-          targetRx = -targetGy * 12 * prox;
-          targetRz = targetGx * 5 * prox;
-          targetLx = targetGx * 11 * prox;
-          targetLy = targetGy * 6 * prox;
+          targetRy = targetGx * 16;
+          targetRx = -targetGy * 9;
         }
       }
 
-      it.gx += (targetGx - it.gx) * 0.22;
-      it.gy += (targetGy - it.gy) * 0.22;
-      if (it.gaze) drawGazeSmooth(it, it.gx, it.gy);
+      it.gx += (targetGx - it.gx) * 0.12;
+      it.gy += (targetGy - it.gy) * 0.12;
+      if (it.gaze) drawGazeCrisp(it, it.gx, it.gy);
 
-      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.22;
-      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.22;
-      it.rz = (it.rz || 0) + (targetRz - (it.rz || 0)) * 0.22;
-      it.lx = (it.lx || 0) + (targetLx - (it.lx || 0)) * 0.22;
-      it.ly = (it.ly || 0) + (targetLy - (it.ly || 0)) * 0.22;
+      it.rx = (it.rx || 0) + (targetRx - (it.rx || 0)) * 0.12;
+      it.ry = (it.ry || 0) + (targetRy - (it.ry || 0)) * 0.12;
       if (
-        Math.abs(targetGx - it.gx) > 0.006 ||
-        Math.abs(targetGy - it.gy) > 0.006 ||
-        Math.abs(targetRy - it.ry) > 0.05 ||
-        Math.abs(targetRx - it.rx) > 0.05
+        Math.abs(targetGx - it.gx) > 0.005 ||
+        Math.abs(targetGy - it.gy) > 0.005 ||
+        Math.abs(targetRy - it.ry) > 0.04 ||
+        Math.abs(targetRx - it.rx) > 0.04
       ) moving = true;
 
       var off = (1 - it.cur) * it.p.dist;
-      var tx = (it.p.axis === 'x' ? off + it.lx : it.lx).toFixed(1) + 'px,' + (it.p.axis === 'x' ? it.ly : off + it.ly).toFixed(1) + 'px,0';
-      it.img.style.transformOrigin = '50% 70%';
-      it.img.style.transform = 'perspective(480px) translate3d(' + tx + ') rotateY(' + it.ry.toFixed(2) + 'deg) rotateX(' + it.rx.toFixed(2) + 'deg) rotate(' + it.rz.toFixed(2) + 'deg)';
+      var tx = it.p.axis === 'x' ? off.toFixed(1) + 'px,0,0' : '0,' + off.toFixed(1) + 'px,0';
+      it.img.style.transformOrigin = '50% 80%';
+      it.img.style.transform = 'perspective(520px) translate3d(' + tx + ') rotateY(' + it.ry.toFixed(2) + 'deg) rotateX(' + it.rx.toFixed(2) + 'deg)';
       it.img.style.opacity = it.p.fade ? it.cur.toFixed(2) : (it.cur > 0.02 ? '1' : '0');
     });
     if (moving && !reduce) raf = requestAnimationFrame(tick);
