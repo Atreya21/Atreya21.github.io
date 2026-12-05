@@ -323,7 +323,7 @@
       const vashya = VASHYA_MATRIX[getVashyaCat(bLon)][getVashyaCat(gLon)];
       // 3. Tara (3)
       const t1 = ((gN - bN + 27) % 27) % 9, t2 = ((bN - gN + 27) % 27) % 9;
-      const badT = [2,4,6]; // 3rd, 5th, 7th (0-indexed)
+      const badT = [2,4,6,8]; // 3rd, 5th, 7th, 9th (0-indexed) matching AstroTalk
       const tara = (!badT.includes(t1) && !badT.includes(t2)) ? 3 : (!badT.includes(t1) || !badT.includes(t2)) ? 1.5 : 0;
       // 4. Yoni (4)
       const bY = YONI_BY_NAK[bN], gY = YONI_BY_NAK[gN];
@@ -478,13 +478,13 @@
       const gDate = parseLocalToUtcDate(document.getElementById('cmp-g-dt').value, parseFloat(document.getElementById('cmp-b-tz').value));
       const bPos = siderealMoonSun(toJD(bDate)), gPos = siderealMoonSun(toJD(gDate));
       const r = computeAshtakoota(bPos.moon, gPos.moon);
-      document.getElementById('cmp-status').textContent = `${r.eff.toFixed(1)} / 36 Gunas`;
+      document.getElementById('cmp-status').textContent = `${r.raw.toFixed(1)} / 36 Gunas (AstroTalk Standard)`;
       const rows = r.kootas.map(k => `<tr><td>${k[0]}</td><td>${k[2]} / ${k[1]}</td><td><strong>${k[3]} / ${k[1]}</strong></td></tr>`).join('');
       document.getElementById('cmp-output').innerHTML = `
         <div class="card">
           <div class="kpi-row">
-            <div class="kpi"><div class="label">Effective Guna</div><div class="val">${r.eff.toFixed(1)} / 36</div></div>
-            <div class="kpi"><div class="label">Raw Guna</div><div class="val">${r.raw.toFixed(1)} / 36</div></div>
+            <div class="kpi"><div class="label">Guna Score (Standard / AstroTalk)</div><div class="val">${r.raw.toFixed(1)} / 36</div></div>
+            <div class="kpi"><div class="label">With Dosha Cancellation</div><div class="val">${r.eff.toFixed(1)} / 36</div></div>
             <div class="kpi"><div class="label">Nadi Dosha</div><div class="val">${r.nadiDosha ? (r.nadiCancelled ? 'Cancelled' : 'Yes') : 'No'}</div></div>
             <div class="kpi"><div class="label">Bhakoot Dosha</div><div class="val">${r.bhakootDosha ? (r.bhakootCancelled ? 'Cancelled' : 'Yes') : 'No'}</div></div>
           </div>
