@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -314,7 +314,7 @@
           <a href="#skills">skills</a>
           <a href="#contact">contact</a>
         </nav>
-        <button type="button" class="theme-btn" id="theme-btn">Dark Mode</button>
+        <button type="button" class="theme-btn" id="theme-btn">Ivory Mode</button>
       </div>
     </header>
 
@@ -725,7 +725,8 @@
   var tBtn = document.getElementById('theme-btn');
   try {
     var savedTheme = localStorage.getItem('ag_theme');
-    if (savedTheme === 'dark') root.setAttribute('data-theme', 'dark');
+    if (savedTheme === 'light') root.setAttribute('data-theme', 'light');
+    else root.setAttribute('data-theme', 'dark');
   } catch (e) {}
   function syncThemeBtn() {
     var dark = root.getAttribute('data-theme') === 'dark';
