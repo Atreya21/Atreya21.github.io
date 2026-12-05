@@ -146,8 +146,7 @@
         </div>
         <div class="sub-box"><div class="grid" id="loc-reg"></div></div>
         <div class="actions">
-          <button class="primary" onclick="registerAndFindMatches()">Register &amp; Find Matches</button>
-          <button class="secondary" onclick="renderRegisteredUsers()">Show Registered Profiles</button>
+          <button class="primary" onclick="registerAndFindMatches()">Register &amp; Find My Matches</button>
           <span id="reg-status" class="status"></span>
         </div>
       </div>
@@ -508,8 +507,11 @@
 
     function renderRegisteredUsers() {
       const users = getUsers();
-      const rows = users.map(u => `<tr><td><strong>${u.name}</strong> (${u.gender})</td><td>${u.city}</td><td>${u.rashi} &bull; ${u.nak}</td><td><button class="secondary" onclick='findBrowserMatches(${JSON.stringify(u)})'>Find Matches</button></td></tr>`).join('') || '<tr><td colspan="4" class="status">No profiles saved in this browser yet.</td></tr>';
-      document.getElementById('reg-output').innerHTML = `<div class="card"><h2>Saved Profiles (${users.length})</h2><table><thead><tr><th>Name</th><th>Birthplace</th><th>Moon &amp; Nakshatra</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      if (!users.length) {
+        document.getElementById('reg-output').innerHTML = '<div class="card"><p class="status">Register your profile above to see your personal matches.</p></div>';
+        return;
+      }
+      findBrowserMatches(users[users.length - 1]);
     }
 
     async function loadStats() {
