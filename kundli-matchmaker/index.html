@@ -354,7 +354,8 @@
       const maitri = (r1 + r2 === 4) ? 5 : (r1 + r2 === 3) ? 4 : (r1 + r2 === 2) ? (r1 === 1 ? 3 : 1) : 0.5;
       // 6. Gana (6)
       const bG = GANA_BY_NAK[bN], gG = GANA_BY_NAK[gN];
-      const gana = (bG === gG) ? 6 : (bG === 0 && gG === 1) ? 5 : (bG === 1 && gG === 0) ? 6 : (bG === 2 || gG === 2) ? 1 : 5;
+      const GANA_MAT = [[6, 5, 1], [6, 6, 0], [0, 0, 6]];
+      const gana = GANA_MAT[bG][gG];
       // 7. Bhakoot (7)
       const diff = (gR - bR + 12) % 12;
       const badBhakoot = [1, 11, 4, 8, 5, 7].includes(diff);
