@@ -212,8 +212,9 @@
   .pbody .desc { font-size: .92rem; color: var(--muted); }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
   .stack span { font-family: var(--mono); font-size: .68rem; padding: 2px 8px; background: var(--surface-2); border: 1px solid rgba(29,53,87,.25); }
+  .phero { width: 100%; height: 132px; object-fit: cover; border-bottom: 1.5px solid var(--edge); display: block; background: #0b1324; }
   .pactions { position: relative; z-index: 4; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .pactions a, .pactions button { font-family: var(--mono); font-size: .74rem; font-weight: 600; text-decoration: none; padding: 5px 10px; border: 1.5px solid var(--edge); background: var(--surface-2); cursor: pointer; }
+  .pactions a, .pactions button { font-family: var(--mono); font-size: .74rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: 5px 10px; border: 1.5px solid var(--edge); background: var(--surface-2); cursor: pointer; }
   .pactions button.inspect { background: var(--edge); color: #fff; }
   :root[data-theme="dark"] .pactions button.inspect { background: var(--gold); color: #131c2e; }
 
@@ -222,7 +223,7 @@
   .pmore h4 { font-family: var(--mono); font-size: .72rem; color: var(--gold); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em; }
   .pmore p { font-size: .86rem; line-height: 1.5; opacity: .94; }
   .pmore ul { margin: 8px 0 0; padding-left: 16px; font-size: .84rem; display: grid; gap: 4px; }
-  .ptoggle { display: inline-block; font-family: var(--mono); font-size: .72rem; border: 1.5px solid #10192b; background: #e9c46a; color: #10192b !important; padding: 5px 10px; cursor: pointer; font-weight: 600; }
+  .ptoggle { display: inline-block; font-family: var(--mono); font-size: .72rem; border: 1.5px solid var(--edge); background: var(--surface-2); color: var(--ink); padding: 5px 10px; cursor: pointer; font-weight: 600; }
 
   /* Dedicated Bitmoji Cameo Tile in Work Grid */
   .pslot { position: relative; min-height: 260px; border: 2px dashed var(--edge); background: var(--surface-2); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
@@ -446,6 +447,7 @@
             <span>shinyapps.io/indian_housing_shiny</span>
             <span class="kind">LIVE R SHINY APP</span>
           </div>
+          <img class="phero" src="./assets/heroes/housing.svg" alt="Indian Housing Market Model" />
           <div class="pbody">
             <div class="meta">MTTS PROJECT RESEARCH &bull; 250,000 RECORDS &bull; 20 STATES / 42 CITIES</div>
             <h3>Indian Housing Market Empirical Study &amp; R Shiny Explorer</h3>
@@ -475,6 +477,7 @@
             <span>doi:10.5281/zenodo.15624440</span>
             <span class="kind">UNDER PEER REVIEW</span>
           </div>
+          <img class="phero" src="./assets/heroes/kaprekar.svg" alt="Kaprekar Fixed-Point Convergence" />
           <div class="pbody">
             <div class="meta">BEST POSTER AWARD (ACS / IOP) &bull; ICEWSTEAM 2025</div>
             <h3>Kaprekar's Routine for Infinite Digit Arrays</h3>
@@ -503,6 +506,7 @@
             <span>github.com/Atreya21/solid-analysis</span>
             <span class="kind">UNDER PEER REVIEW</span>
           </div>
+          <img class="phero" src="./assets/heroes/solid.svg" alt="Orthogonal 3D Solid Analysis" />
           <div class="pbody">
             <div class="meta">BITS PILANI APOGEE TOP 10 &bull; MATHARENA '26 WINNER</div>
             <h3>Solid Analysis: 3D Mathematical Structures</h3>
@@ -535,6 +539,7 @@
             <span>github.com/Atreya21/collatz-trajectories</span>
             <span class="kind">UNDER PEER REVIEW</span>
           </div>
+          <img class="phero" src="./assets/heroes/collatz.svg" alt="Collatz Conjecture Trajectories" />
           <div class="pbody">
             <div class="meta">DYNAMICAL SYSTEMS &bull; R &amp; PYTHON</div>
             <h3>Collatz Conjecture &amp; Recursive Sequence Bounds</h3>
@@ -562,6 +567,7 @@
             <span>github.com/Atreya21/benford-discrete-dynamics</span>
             <span class="kind">OPEN SOURCE &bull; PYTHON</span>
           </div>
+          <img class="phero" src="./assets/heroes/benford.svg" alt="Benford's Law Distribution" />
           <div class="pbody">
             <div class="meta">DYNAMICAL SYSTEMS &bull; PROBABILITY</div>
             <h3>Benford&rsquo;s Law in Discrete Dynamical Systems</h3>
@@ -589,6 +595,7 @@
             <span>github.com/Atreya21/monte-carlo-inference-r</span>
             <span class="kind">OPEN SOURCE &bull; BASE R</span>
           </div>
+          <img class="phero" src="./assets/heroes/montecarlo.svg" alt="Monte Carlo Inference Lab" />
           <div class="pbody">
             <div class="meta">MATHEMATICAL STATISTICS &bull; R</div>
             <h3>Monte Carlo &amp; Finite-Sample Inference Lab</h3>
@@ -616,13 +623,14 @@
             <span>github.com/Atreya21/kundli-matchmaker</span>
             <span class="kind">FASTAPI &bull; SWISS EPHEMERIS</span>
           </div>
+          <img class="phero" src="./kundli-matchmaker/ashtakoot_score_distribution.svg" alt="36-Guna Ashtakoota Statistical Distribution" />
           <div class="pbody">
             <div class="meta">COMPUTATIONAL PROBABILITY &bull; PYTHON</div>
             <h3>Kundli Matchmaker &amp; 36-Guna Statistical Engine</h3>
             <p class="desc">Reverse timeframe compatibility discovery with Swiss Ephemeris, FastAPI + PostgreSQL, Drik Panchang &amp; AstroTalk verification, and an exact 11,664-pair vs. 3,000-pair statistical study.</p>
             <div class="stack"><span>Swiss Ephemeris</span><span>FastAPI</span><span>PostgreSQL</span><span>Pytest (17/17)</span></div>
             <div class="pactions">
-              <a href="./kundli-matchmaker/">Live Web App</a>
+              <a href="https://kundli-matchmaker.onrender.com/" target="_blank" rel="noopener">Live Web App</a>
               <a href="https://github.com/Atreya21/kundli-matchmaker" target="_blank" rel="noopener">GitHub Repo</a>
               <button type="button" class="inspect" data-proj="kundli">Inspect</button>
               <button type="button" class="ptoggle">Details</button>
@@ -631,8 +639,8 @@
               <h4>Combinatorial &amp; Ephemeris Findings</h4>
               <p>Sweeps multi-year partner birth windows in milliseconds and quantifies the exact probability distribution of Ashtakoota 36-Guna scores.</p>
               <ul>
-                <li>Exact 108x108 vs. 3,000 SwissEph pairs: Mean 23.42 vs. 23.45/36 with cancellations</li>
-                <li>P(Guna &ge; 18) rises from 69.27% (raw) to 80.67% after classical Dosha rules</li>
+                <li>Exact 108x108 vs. 3,000 SwissEph pairs: Mean 23.09 vs. 23.12/36 with cancellations</li>
+                <li>P(Guna &ge; 18) rises from 67.20% (raw) to 79.83% after classical Dosha rules</li>
               </ul>
             </div>
           </div>
@@ -644,6 +652,7 @@
             <span>mentismathematicsfoundation.com</span>
             <span class="kind">NON-PROFIT FOUNDATION</span>
           </div>
+          <img class="phero" src="./assets/heroes/mentis.svg" alt="Mentis Mathematics Foundation" />
           <div class="pbody">
             <div class="meta">FOUNDER &amp; MANAGING TRUSTEE &bull; NON-PROFIT EDUCATIONAL &amp; SOCIAL IMPACT FOUNDATION</div>
             <h3>Mentis Mathematics Foundation — Eliminating Math Fear &amp; Open Learning</h3>
@@ -1312,7 +1321,7 @@
         'Includes interactive web UI, 17/17 passing pytest tests, and exact vs. 3,000-pair Swiss Ephemeris statistical study'
       ],
       links: [
-        ['Live Web App', './kundli-matchmaker/'],
+        ['Live Web App', 'https://kundli-matchmaker.onrender.com/'],
         ['GitHub Repository', 'https://github.com/Atreya21/kundli-matchmaker']
       ]
     },

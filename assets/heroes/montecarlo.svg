@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="100%" stop-color="#152238"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e3a5f" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="180" fill="url(#bg)"/>
+  <rect width="600" height="180" fill="url(#grid)"/>
+  <polyline points="60,151.9 72,151.8 84,151.7 96,151.4 108,151.0 120,150.3 132,149.1 144,147.3 156,144.7 168,140.9 180,135.9 192,129.5 204,121.5 216,112.2 228,101.9 240,91.1 252,80.5 264,71.0 276,63.5 288,58.7 300,57.0 312,58.7 324,63.5 336,71.0 348,80.5 360,91.1 372,101.9 384,112.2 396,121.5 408,129.5 420,135.9 432,140.9 444,144.7 456,147.3 468,149.1 480,150.3 492,151.0 504,151.4 516,151.7 528,151.8 540,151.9 552,152.0" fill="none" stroke="#38bdf8" stroke-width="2.2"/><polyline points="60,152.0 72,150.1 84,147.1 96,143.6 108,139.9 120,136.3 132,132.8 144,129.5 156,126.4 168,123.5 180,121.0 192,118.7 204,116.6 216,114.9 228,113.4 240,112.1 252,111.1 264,110.3 276,109.7 288,109.3 300,109.0 312,109.0 324,109.0 336,109.2 348,109.6 360,110.0 372,110.5 384,111.1 396,111.8 408,112.6 420,113.4 432,114.2 444,115.1 456,116.0 468,117.0 480,117.9 492,118.9 504,119.9 516,120.9 528,121.9 540,122.9 552,123.9" fill="none" stroke="#e9c46a" stroke-width="2.2"/>
+  <text x="20" y="26" fill="#e9c46a" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="1.2">MONTE CARLO &amp; BOOTSTRAP-T LAB</text>
+  <text x="20" y="42" fill="#94a3b8" font-family="monospace" font-size="9.5">CRLB Var/Bound ~ 1.00 | Coverage = 0.9483</text>
+</svg>
