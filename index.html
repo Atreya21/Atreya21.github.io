@@ -556,6 +556,60 @@
           </div>
         </article>
 
+        <article class="pcard" data-cat="pure">
+          <div class="pbar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span>github.com/Atreya21/benford-discrete-dynamics</span>
+            <span class="kind">OPEN SOURCE &bull; PYTHON</span>
+          </div>
+          <div class="pbody">
+            <div class="meta">DYNAMICAL SYSTEMS &bull; PROBABILITY</div>
+            <h3>Benford&rsquo;s Law in Discrete Dynamical Systems</h3>
+            <p class="desc">Empirical and analytical comparison of leading-digit equidistribution across 2^k powers, 5.07M+ Collatz iterates (MAD = 0.00552), and bounded w-digit Kaprekar maps.</p>
+            <div class="stack"><span>Benford&rsquo;s Law</span><span>Collatz</span><span>Kaprekar</span><span>Python 3</span></div>
+            <div class="pactions">
+              <a href="https://github.com/Atreya21/benford-discrete-dynamics" target="_blank" rel="noopener">GitHub Repo</a>
+              <button type="button" class="inspect" data-proj="benford">Inspect</button>
+              <button type="button" class="ptoggle">Details</button>
+            </div>
+            <div class="pmore">
+              <h4>Key Empirical Findings</h4>
+              <p>Demonstrates why multiplicative Collatz orbits satisfy close Benford conformity while bounded-width Kaprekar maps collapse onto non-Benford attractors.</p>
+              <ul>
+                <li>Collatz (n &le; 50,000; 5,075,114 iterates): MAD = 0.005520, KL = 0.003227</li>
+                <li>Kaprekar (w = 4, 5, 6): MAD &ge; 0.0945 due to fixed-width attractor collapse</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="pcard" data-cat="stats">
+          <div class="pbar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span>github.com/Atreya21/monte-carlo-inference-r</span>
+            <span class="kind">OPEN SOURCE &bull; BASE R</span>
+          </div>
+          <div class="pbody">
+            <div class="meta">MATHEMATICAL STATISTICS &bull; R</div>
+            <h3>Monte Carlo &amp; Finite-Sample Inference Lab</h3>
+            <p class="desc">Zero-dependency base-R simulations verifying Cram&eacute;r&ndash;Rao Lower Bounds, skewed Studentized Bootstrap-t coverage (0.9483), permutation calibration, and OLS diagnostics.</p>
+            <div class="stack"><span>CRLB</span><span>Bootstrap-t</span><span>Permutation Tests</span><span>Base R</span></div>
+            <div class="pactions">
+              <a href="https://github.com/Atreya21/monte-carlo-inference-r" target="_blank" rel="noopener">GitHub Repo</a>
+              <button type="button" class="inspect" data-proj="montecarlo">Inspect</button>
+              <button type="button" class="ptoggle">Details</button>
+            </div>
+            <div class="pmore">
+              <h4>Reproducible Statistical Modules</h4>
+              <p>Three self-contained R modules verifying asymptotic and finite-sample statistical theory from scratch.</p>
+              <ul>
+                <li>Exponential CRLB verification across n = 10..500 (Var/CRLB &approx; 1.00)</li>
+                <li>Skewed Gamma(1.5, 1) 95% CI coverage: Studentized Bootstrap-t = 0.9483</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
         <article class="pcard wide" id="mentis-card" data-cat="platform">
           <div class="pbar">
             <span class="lights"><i></i><i></i><i></i></span>
@@ -1192,6 +1246,32 @@
       links: [
         ['Executive Overview (R & Python)', 'https://github.com/Atreya21/collatz-trajectories'],
         ['Request Referee Access', 'mailto:atreyaghoshal@gmail.com?subject=Review%20Access%20Request%20-%20Collatz%20Trajectories']
+      ]
+    },
+    benford: {
+      kind: 'DYNAMICAL SYSTEMS & PROBABILITY',
+      title: "Benford's Law in Discrete Dynamical Systems",
+      desc: 'Pure-Python empirical and analytical study contrasting leading-digit equidistribution in 2^k powers, 5.07M+ Collatz iterates, and bounded-width Kaprekar trajectories.',
+      eq: 'P(d) = log10(1 + 1/d)   |   Collatz (n <= 50,000): MAD = 0.005520, TVD = 0.024840',
+      points: [
+        '5,075,114 Collatz iterates satisfy Nigrini close-conformity (MAD < 0.006) with a subtle digit-4 bump from the 4 -> 2 -> 1 cycle',
+        'Fixed-width Kaprekar maps (w = 4, 5, 6) violate Benford (MAD >= 0.0945) due to bounded state space and rapid attractor collapse'
+      ],
+      links: [
+        ['GitHub Repository', 'https://github.com/Atreya21/benford-discrete-dynamics']
+      ]
+    },
+    montecarlo: {
+      kind: 'MATHEMATICAL STATISTICS & COMPUTING (BASE R)',
+      title: 'Monte Carlo & Finite-Sample Inference in R',
+      desc: 'Zero-dependency base-R simulation suite verifying Cramer-Rao Lower Bounds, Studentized Bootstrap-t coverage, permutation test calibration, and OLS residual diagnostics.',
+      eq: 'CRLB: Var(T) >= 1 / I_n(theta)   |   Gamma(1.5,1) 95% Studentized Bootstrap-t Coverage = 0.9483',
+      points: [
+        'Verifies Exponential CRLB attainment across n = 10..500 (R = 5,000) and Normal relative efficiency (Mean 0.972 vs. Median 0.651)',
+        'Contrasts Welch-t vs. Monte Carlo permutation calibration under heavy-tailed t_3 nulls (0.0475) and Cook-distance outlier diagnostics'
+      ],
+      links: [
+        ['GitHub Repository', 'https://github.com/Atreya21/monte-carlo-inference-r']
       ]
     },
     mentis: {
