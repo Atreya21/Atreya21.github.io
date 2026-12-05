@@ -610,6 +610,33 @@
           </div>
         </article>
 
+        <article class="pcard" data-cat="stats">
+          <div class="pbar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span>github.com/Atreya21/kundli-matchmaker</span>
+            <span class="kind">FASTAPI &bull; SWISS EPHEMERIS</span>
+          </div>
+          <div class="pbody">
+            <div class="meta">COMBINATORIAL PROBABILITY &bull; FASTAPI</div>
+            <h3>Kundli Matchmaker &amp; Ashtakoota Statistics</h3>
+            <p class="desc">Reverse birth-timeframe discovery engine using Swiss Ephemeris (Lahiri), Drik Panchang &amp; NASA JPL verification, plus exact 11,664-pair Ashtakoota probability distributions.</p>
+            <div class="stack"><span>Swiss Ephemeris</span><span>FastAPI</span><span>Combinatorics</span><span>Python</span></div>
+            <div class="pactions">
+              <a href="https://github.com/Atreya21/kundli-matchmaker" target="_blank" rel="noopener">GitHub Repo</a>
+              <button type="button" class="inspect" data-proj="kundli">Inspect</button>
+              <button type="button" class="ptoggle">Details</button>
+            </div>
+            <div class="pmore">
+              <h4>Combinatorial &amp; Ephemeris Results</h4>
+              <p>Enumerates all 108 &times; 108 = 11,664 Nakshatra-Pada pairs and cross-validates transitions against Drik Panchang.</p>
+              <ul>
+                <li>Effective Guna Mean: 23.42 &plusmn; 6.44 | P(&ge; 18) = 81.19%, P(&ge; 32) = 8.21%</li>
+                <li>15/15 pytest checks passing (ephemeris, matcher, temporal search, analytics, API)</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
         <article class="pcard wide" id="mentis-card" data-cat="platform">
           <div class="pbar">
             <span class="lights"><i></i><i></i><i></i></span>
@@ -1272,6 +1299,19 @@
       ],
       links: [
         ['GitHub Repository', 'https://github.com/Atreya21/monte-carlo-inference-r']
+      ]
+    },
+    kundli: {
+      kind: 'COMBINATORIAL PROBABILITY & SWISS EPHEMERIS API',
+      title: 'Kundli Matchmaker & Ashtakoota Null Distribution',
+      desc: 'FastAPI + Swiss Ephemeris reverse birth-timeframe discovery engine with Drik Panchang / NASA JPL verification and exact 11,664-pair Ashtakoota statistics.',
+      eq: '108 x 108 = 11,664 Pada Pairs   |   E[Guna] = 23.4235 +/- 6.4447   |   P(Guna >= 18) = 81.19%',
+      points: [
+        'Sweeps multi-year sidereal Moon longitudes and binary-searches exact Nakshatra/Rashi/Vashya boundaries in milliseconds',
+        'Verified against Drik Panchang transitions (Dec 5, 2026) and backed by a 15/15 passing pytest suite + interactive web UI'
+      ],
+      links: [
+        ['GitHub Repository', 'https://github.com/Atreya21/kundli-matchmaker']
       ]
     },
     mentis: {
