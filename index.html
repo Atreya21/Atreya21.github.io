@@ -481,20 +481,21 @@
           <div class="pbody">
             <div class="meta">BEST POSTER AWARD (ACS / IOP) &bull; ICEWSTEAM 2025</div>
             <h3>Kaprekar's Routine for Infinite Digit Arrays</h3>
-            <p class="desc">Co-authored with Dr. Kalpna Sharma. Derives closed-form fixed-point expressions and cycle bounds across arbitrary digit lengths with MATLAB &amp; Python verification.</p>
-            <div class="stack"><span>Number Theory</span><span>MATLAB</span><span>Python</span><span>Zenodo</span></div>
+            <p class="desc">Co-authored with Dr. Kalpna Sharma. Derives five infinite parametric fixed-point families, proves cubic growth <i>x</i>&sup3;/1296 via generating functions (Theorem 4), and verifies 100% coverage for <i>x</i> &le; 17.</p>
+            <div class="stack"><span>Number Theory</span><span>Generating Functions</span><span>Python</span><span>Zenodo</span></div>
             <div class="pactions">
               <a href="https://doi.org/10.5281/zenodo.15624440" target="_blank" rel="noopener">Zenodo DOI</a>
-              <a href="https://github.com/Atreya21/Kaprekar-s-Routine-Analysis-v1.0" target="_blank" rel="noopener">Overview</a>
+              <a href="https://github.com/Atreya21/kaprekar-convergences" target="_blank" rel="noopener">Theorem 4 Code</a>
               <button type="button" class="inspect" data-proj="kaprekar">Inspect</button>
               <button type="button" class="ptoggle">Details</button>
             </div>
             <div class="pmore">
               <h4>Research Highlights</h4>
-              <p>Formulates analytical fixed points and convergence criteria for generalized n-digit Kaprekar mappings.</p>
+              <p>Formulates analytical fixed points, exact overlap conditions, and generating-function multiplicity for generalized <i>x</i>-digit Kaprekar mappings.</p>
               <ul>
                 <li>Recognised with Best Poster Award (Sponsored by ACS / IOP Publishing) at ICEWSTEAM 2025</li>
-                <li>Archival DOI published via Zenodo; manuscript currently under peer review</li>
+                <li>Proves <i>N</i><sub>param</sub>(<i>x</i>) ~ <i>x</i>&sup3;/1296 with <i>O</i>(<i>x</i>) direct counting evaluator (0 mismatches across <i>x</i> = 1..100)</li>
+                <li>100% exhaustive fixed-point coverage verified for <i>x</i> = 1..17 (36/36 non-zero fixed points, 0 sporadic exceptions)</li>
               </ul>
             </div>
           </div>
@@ -1254,16 +1255,17 @@
     },
     kaprekar: {
       kind: 'MANUSCRIPT UNDER PEER REVIEW',
-      title: "Descending Chaos and Ascending Order: Kaprekar's Routine",
-      desc: 'Co-authored by Atreya Ghoshal and Dr. Kalpna Sharma. Formulates fixed points and convergence across arbitrary digit lengths.',
-      eq: 'K_b(n) = desc_b(n) - asc_b(n)   |   Fixed Point (b=10, d=4): K_10(6174) = 6174',
+      title: "Kaprekar's Routine: Parametric Fixed Points & Cubic Multiplicity",
+      desc: 'Co-authored by Atreya Ghoshal and Dr. Kalpna Sharma. Proves five infinite parametric fixed-point families, exact C∩D overlap, and cubic growth x^3/1296 via generating functions.',
+      eq: 'N_param(x) = [t^x](G_A + G_B + G_C + G_D + G_E) - 1_{9|x, x>=9}  ~  x^3 / 1296',
       points: [
         'Awarded Best Poster Award (Sponsored by ACS / IOP Publishing) at ICEWSTEAM 2025',
-        'Derives analytical expressions for fixed points and cycle behavior in generalized digit arrays',
-        'Verified computationally via custom MATLAB and Python simulations'
+        '100% exhaustive fixed-point coverage verified for x = 1..17 (36/36 non-zero FPs, 0 sporadic)',
+        '21,193 instances (21,182 distinct) verified across x = 1..100 with 0 mismatches in Theorem 4 counter'
       ],
       links: [
         ['Zenodo DOI: 10.5281/zenodo.15624440', 'https://doi.org/10.5281/zenodo.15624440'],
+        ['Theorem 4 Code & Verification', 'https://github.com/Atreya21/kaprekar-convergences'],
         ['Executive Overview', 'https://github.com/Atreya21/Kaprekar-s-Routine-Analysis-v1.0']
       ]
     },
