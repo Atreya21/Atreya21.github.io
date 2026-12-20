@@ -139,7 +139,7 @@ header.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 <section class="facts" aria-label="Key figures">
   <div><strong><span data-count="9.04" data-dec="2">9.04</span><small>/10</small></strong><span>CGPA, 100% TMA Pai merit scholar</span></div>
   <div><strong>1 + 2</strong><span>Indian patent published, two more being filed through MUJ</span></div>
-  <div><strong>IIT Madras</strong><span>Data science coursework in progress, completion by June 2027</span></div>
+  <div><strong>IIT Madras</strong><span>BS data science programme: foundation level by May 2027, diploma expected 2028</span></div>
   <div><strong><span data-count="7.5" data-dec="1">7.5</span></strong><span>IELTS Academic (CEFR C1)</span></div>
   <div><strong><span data-count="450">450</span>+</strong><span>students taught; founder of Mentis</span></div>
 </section>
@@ -202,7 +202,7 @@ header.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
       <h3>Education</h3>
       <div class="edu">
         <div><strong>B.Sc. (Honours) Mathematics</strong><span>Manipal University Jaipur, 2023 – 2026 · CGPA 9.04/10 · First Class with Distinction · 100% TMA Pai merit scholar, Dean's list for four semesters</span></div>
-        <div><strong>Data science coursework, IIT Madras</strong><span>Foundational coursework in mathematics for data science, statistics for data science, computational thinking and Python (in progress, completion expected by June 2027)</span></div>
+        <div><strong>Data science coursework, IIT Madras</strong><span>Foundational coursework in mathematics for data science, statistics for data science, computational thinking and Python (foundation level in progress, completion around May 2027; diploma level to follow, expected early 2028)</span></div>
         <div><strong>IELTS Academic 7.5</strong><span>CEFR C1 · no band below 7.0</span></div>
       </div>
     </div>
@@ -810,7 +810,7 @@ const CMD={
  collatz:n=>{n=Math.floor(+n);if(!(n>=1&&n<1e9))return"usage: collatz <positive integer>";const a=orbit(n);return `${a.slice(0,40).join(" → ")}${a.length>40?" → …":""}\n${a.length-1} steps · peak ${Math.max(...a).toLocaleString()}`},
  kaprekar:n=>{n=Math.floor(+n);if(!(n>=1&&n<=9999)||new Set(String(n).padStart(4,"0")).size<2)return"usage: kaprekar <four digits, not all the same>";return kap(n).map(([h,l,r])=>`${String(h).padStart(4,"0")} − ${String(l).padStart(4,"0")} = ${String(r).padStart(4,"0")}`).join("\n")},
  skills:()=>"Python (NumPy, pandas, FastAPI) · R, R Shiny, Quarto · MATLAB · C/C++ · SQL\nLaTeX · Rhino 3D · SPSS · Power BI · Git",
- education:()=>"B.Sc. (Hons) Mathematics · Manipal University Jaipur · 2023–2026 · 9.04/10 · First Class with Distinction\nData science coursework · IIT Madras · in progress, completion by June 2027\nIELTS Academic 7.5 (CEFR C1)",
+ education:()=>"B.Sc. (Hons) Mathematics · Manipal University Jaipur · 2023–2026 · 9.04/10 · First Class with Distinction\nData science programme · IIT Madras · foundation level by May 2027, diploma expected 2028\nIELTS Academic 7.5 (CEFR C1)",
  certs:()=>"Certificate vault: Atreya21.github.io/Atreya_Ghoshal_Certificate_Vault.pdf",
  projects:()=>CMD.research(),
  sudo:a=>a.join(" ")==="hire atreya"?"permission granted. email atreyaghoshal@gmail.com":"nice try."
