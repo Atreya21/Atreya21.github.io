@@ -107,7 +107,7 @@ header.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
       </div>
     </div>
     <div class="side" id="side">
-      <figure class="photo" id="photo"><img src="assets/atreya-portrait.jpg" alt="Portrait of Atreya Ghoshal" width="980" height="1470"><figcaption><b>Atreya Ghoshal</b>B.Sc. (Hons) Mathematics, MUJ · IIT Madras</figcaption></figure>
+      <figure class="photo" id="photo"><img src="assets/atreya-portrait.jpg" alt="Portrait of Atreya Ghoshal" width="980" height="1470"><figcaption><b>Atreya Ghoshal</b>Mathematician · Statistician · Educator</figcaption></figure>
     </div>
   </div>
   <div class="buddy" id="buddy" aria-hidden="true"><div class="tilt" id="tilt"><div class="f" id="fa"></div><div class="f" id="fb" style="opacity:0"></div></div></div>
@@ -137,7 +137,7 @@ header.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{border-bottom:1px solid var(--line)}.facts div:nth-child(2n){border-right:0}.facts div:last-child{grid-column:1/-1}}
 </style>
 <section class="facts" aria-label="Key figures">
-  <div><strong><span data-count="9.04" data-dec="2">9.04</span><small>/10</small></strong><span>CGPA, 100% TMA Pai merit scholar</span></div>
+  <div><strong><span data-count="9.04" data-dec="2">9.04</span><small>/10</small></strong><span>CGPA, 100% TMA Pai merit scholar<br>Manipal University Jaipur</span></div>
   <div><strong>1 + 2</strong><span>Indian patent published, two more being filed through MUJ</span></div>
   <div><strong>IIT Madras</strong><span>BS data science programme: foundation level by May 2027, diploma expected 2028</span></div>
   <div><strong><span data-count="7.5" data-dec="1">7.5</span></strong><span>IELTS Academic (CEFR C1)</span></div>
@@ -314,6 +314,16 @@ header.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 <style>
 .work{background:var(--soft);border-block:1px solid var(--line);overflow:hidden}
+.mss{margin:0 0 clamp(36px,5vw,56px);border:1px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
+.mss h3{margin:0;padding:18px 22px;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.mss li{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:baseline;padding:18px 22px;border-bottom:1px solid var(--line)}
+.mss li:last-child{border-bottom:0}
+.mss ol{list-style:none;margin:0;padding:0}
+.mss .n{font:500 14px var(--mono);color:var(--coral)}
+.mss b{display:block;font:500 19px/1.3 var(--serif)}
+.mss small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.mss em{font:500 12px var(--mono);font-style:normal;color:var(--link);white-space:nowrap}
+@media(max-width:700px){.mss li{grid-template-columns:24px 1fr}.mss em{grid-column:2;white-space:normal}}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .filters,.arrows{display:flex;gap:6px;flex-wrap:wrap}
 .filters button,.arrows button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:500 14px var(--sans);cursor:pointer}
@@ -361,6 +371,15 @@ dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.4,1)}
         <button data-f="stat" aria-pressed="false">Statistics</button>
         <button data-f="build" aria-pressed="false">Platforms</button>
       </div>
+    </div>
+    <div class="mss" id="papers">
+      <h3>Research manuscripts</h3>
+      <ol>
+        <li><span class="n">01</span><div><b>Kaprekar's routine for infinite digit arrays</b><small>Number theory · with Dr. Kalpna Sharma</small></div><em>In preparation</em></li>
+        <li><span class="n">02</span><div><b>Solid Analysis: A Unified Theory of Three-Dimensional Mathematical Structures</b><small>International Journal of Solids and Structures (Elsevier) · manuscript IJSS-D-26-02911 · with Dr. Kalpna Sharma</small></div><em>Submitted, Dec 2026</em></li>
+        <li><span class="n">03</span><div><b>The Collatz conjecture and recursive stopping-time bounds</b><small>Dynamical systems · with Dr. Kalpna Sharma</small></div><em>In preparation</em></li>
+      </ol>
+      <h3 style="border-top:1px solid var(--line);border-bottom:0;text-transform:none;letter-spacing:0;font-size:13px">The Kaprekar and Collatz manuscripts are under review by my supervisor ahead of journal submission.</h3>
     </div>
     <div class="wall" id="wall" aria-label="Projects"></div>
   </div>
@@ -444,7 +463,7 @@ dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.4,1)}
         <article class="pat"><span class="st">Filing in process</span><div><h3>Optimised 3D block cutting and component packing with recursive conjoint division trees</h3><p>Automates multi-component partitioning of 3D material blocks to minimise spatial waste.</p></div></article>
         <article class="pat"><span class="st">Filing in process</span><div><h3>Parametric classification, metric synthesis and combinatorial morphology of 3D solids</h3><p>Built on an orthogonal periodic coordinate matrix for classifying three-dimensional solids.</p></div></article>
       </div>
-      <div class="arch"><b>Archival record.</b> Published: Indian patent InPASS 202411041289 (28 May 2024), Zenodo preprint <a href="https://doi.org/10.5281/zenodo.15624440">10.5281/zenodo.15624440</a>, and open-source statistical repositories. In preparation: three manuscripts with Dr. Kalpna Sharma, being readied for journal submission, and two patent filings in process.</div>
+      <div class="arch"><b>Archival record.</b> Published: Indian patent InPASS 202411041289 (28 May 2024), Zenodo preprint <a href="https://doi.org/10.5281/zenodo.15624440">10.5281/zenodo.15624440</a>, and open-source statistical repositories. Submitted: Solid Analysis manuscript to the International Journal of Solids and Structures (IJSS-D-26-02911, December 2026). In preparation: two manuscripts with Dr. Kalpna Sharma, being readied for journal submission, and two patent filings in process.</div>
     </div>
   </div>
 </section>
@@ -711,7 +730,7 @@ const art={
 const work=[
  {f:"pure",a:"kap",t:"Kaprekar's routine for infinite digit arrays",tag:"Number theory",st:"Preparing for journal submission",d:"With Dr. Kalpna Sharma. Five infinite parametric families of fixed points, and a proof that their count grows like x³/1296.",dt:"Research highlights",pts:["Analytical fixed points, exact overlap conditions and generating-function multiplicity for generalised x-digit Kaprekar maps","Proves N_param(x) ~ x³/1296 with an O(x) direct counting evaluator (0 mismatches for x = 1 to 100)","100% exhaustive fixed-point coverage verified for x = 1 to 17","Best Poster Award (ACS / IOP Publishing), ICEWSTEAM 2025"],l:[["Live app","https://Atreya21.github.io/kaprekar/"],["Zenodo DOI","https://doi.org/10.5281/zenodo.15624440"],["Code","https://github.com/Atreya21/kaprekar-convergences"]]},
  {f:"pure",a:"col",t:"Collatz conjecture and recursive stopping-time bounds",tag:"Dynamical systems",st:"Preparing for journal submission",d:"With Dr. Kalpna Sharma. Parity dynamics, recursive stopping-time bounds and interactive trajectory plotters.",dt:"Computational suite",pts:["Analytical sequence bounds combined with high-throughput R and Python trajectory simulation","Base-R interactive HTML trajectory explorer with cursor scrub"],l:[["Overview","https://github.com/Atreya21/collatz-trajectories"]]},
- {f:"pure",a:"sol",t:"Solid analysis: classifying 3D structures",tag:"3D geometry",st:"Patent filing in process",d:"With Dr. Kalpna Sharma. An orthogonal periodic coordinate matrix and recursive conjoint division trees for classifying solids.",dt:"Impact",pts:["A unified framework linking combinatorial morphology and 3D spatial optimisation","Basis of two patent filings in process through MUJ","First prize, MATHARENA '26 (Delhi University); top 10 national finalist, APOGEE 2025 (BITS Pilani)"],l:[["Overview","https://github.com/Atreya21/solid-analysis"]]},
+ {f:"pure",a:"sol",t:"Solid analysis: classifying 3D structures",tag:"3D geometry",st:"Submitted to IJSS · patent filing in process",d:"With Dr. Kalpna Sharma. An orthogonal periodic coordinate matrix and recursive conjoint division trees for classifying solids.",dt:"Impact",pts:["A unified framework linking combinatorial morphology and 3D spatial optimisation","Manuscript submitted to the International Journal of Solids and Structures (IJSS-D-26-02911, Dec 2026)","Basis of two patent filings in process through MUJ","First prize, MATHARENA '26 (Delhi University); top 10 national finalist, APOGEE 2025 (BITS Pilani)"],l:[["Overview","https://github.com/Atreya21/solid-analysis"]]},
  {f:"stat",a:"hou",t:"Indian housing market study and Shiny explorer",tag:"Statistics · R Shiny",st:"Live app",d:"250,000 records across 20 states and 42 cities, from hypothesis tests to random forests (R² 0.51).",dt:"Methods and results",pts:["Welch two-sample tests and variance inflation factor screening","Benchmarked multiple linear regression, Gamma GLM, rpart decision trees and random forests (LM MAE 79.15 lakhs, R² 0.5111)","33-page Quarto report, 37-slide presentation and an interactive Shiny explorer with Leaflet maps"],l:[["Launch app","https://atreyaghoshal.shinyapps.io/indian_housing_shiny/"],["Code","https://github.com/Atreya21/indian-housing-price"]]},
  {f:"stat",a:"ben",t:"Benford's law in discrete dynamical systems",tag:"Probability",st:"Open source",d:"Leading digits across powers of 2, 5.07 million Collatz iterates and bounded Kaprekar maps.",dt:"Key findings",pts:["Collatz (n ≤ 50,000; 5,075,114 iterates): MAD 0.005520, KL 0.003227, close Benford conformity","Kaprekar (w = 4, 5, 6): MAD ≥ 0.0945, because fixed-width attractors collapse"],l:[["Code","https://github.com/Atreya21/benford-discrete-dynamics"]]},
  {f:"stat",a:"mc",t:"Monte Carlo and finite-sample inference lab",tag:"Mathematical statistics",st:"Open source",d:"Zero-dependency base-R checks of the Cramér–Rao bound, bootstrap-t coverage and permutation calibration.",dt:"Modules",pts:["Exponential CRLB verified across n = 10 to 500 (Var/CRLB ≈ 1.00)","Skewed Gamma(1.5, 1) 95% CI coverage: studentised bootstrap-t 0.9483","Permutation calibration and OLS diagnostics"],l:[["Code","https://github.com/Atreya21/monte-carlo-inference-r"]]},
