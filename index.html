@@ -78,7 +78,7 @@ header.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .buddy{position:absolute;z-index:3;left:calc(50% - 40px);bottom:0;width:clamp(150px,17vw,230px);aspect-ratio:1;filter:drop-shadow(0 -6px 24px rgba(0,0,0,.35));transform:translateY(102%);transition:transform .9s cubic-bezier(.3,1.35,.4,1);pointer-events:none}
 .buddy.up{transform:translateY(30%)}.buddy.near{transform:translateY(12%)}
 .buddy .f{animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%}
-.buddy .f{position:absolute;inset:0;background:url(assets/gaze.webp) 50% 50%/500% 500% no-repeat}
+.buddy .f{position:absolute;inset:0;background:url(assets/gaze9.webp) 50% 50%/900% 900% no-repeat}
 .hero .bubble{position:absolute;z-index:3;left:calc(50% - 10px);bottom:clamp(120px,13vw,180px)}
 .buddy .tilt{position:absolute;inset:0}
 @keyframes breathe{50%{transform:scale(1.012,.992)}}
@@ -160,7 +160,7 @@ header.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pk-in{position:absolute;left:0;top:100%;width:150px;height:150px;transition:top .7s cubic-bezier(.3,1.5,.4,1)}
 .tw.up .pk-in{top:8px}.tw.duck .pk-in{top:62px}
 .pk-in .tilt{position:absolute;inset:0}
-.pk-in .f{position:absolute;inset:0;background:url(assets/gaze.webp) 50% 50%/500% 500% no-repeat}
+.pk-in .f{position:absolute;inset:0;background:url(assets/gaze9.webp) 50% 50%/900% 900% no-repeat}
 .term{position:relative;z-index:3}
 .term input::placeholder{color:#5d6683}
 .qp{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
@@ -600,18 +600,18 @@ $("#side").addEventListener("pointerleave",()=>{photo.style.setProperty("--ry","
 /* Avatar gaze: smoothed continuous gaze, crossfaded frames, 3D head tilt, idle glances */
 function gaze(root,anchorY){
   const tl=root.querySelector(".tilt"),f=root.querySelector(".f");root.querySelectorAll(".f")[1]?.remove();
-  let col=2,row=2,gx=0,gy=0,tx=0,ty=0,last=performance.now(),idleT=0,on=true;
+  const N=4;let col=N,row=N,gx=0,gy=0,tx=0,ty=0,last=performance.now(),idleT=0,on=true;
   f.style.backgroundPosition="50% 50%";
   addEventListener("pointermove",e=>{last=performance.now();const r=root.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width/2,cy=r.top+r.height*anchorY;
-    tx=Math.max(-2,Math.min(2,(e.clientX-cx)/Math.max(innerWidth*.14,120)));ty=Math.max(-2,Math.min(2,(e.clientY-cy)/Math.max(innerHeight*.14,90)))},{passive:true});
+    tx=Math.max(-N,Math.min(N,(e.clientX-cx)/Math.max(innerWidth*.07,60)));ty=Math.max(-N,Math.min(N,(e.clientY-cy)/Math.max(innerHeight*.07,45)))},{passive:true});
   new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(loop)}).observe(root);
   function loop(t){if(!on)return;
-    if(t-last>4000&&t-idleT>2200){idleT=t;tx=(Math.random()*4-2)*.6;ty=(Math.random()*3-2)*.5}
+    if(t-last>4000&&t-idleT>2200){idleT=t;tx=(Math.random()*8-4)*.6;ty=(Math.random()*6-4)*.5}
     gx+=(tx-gx)*.22;gy+=(ty-gy)*.22;
     /* hysteresis: only switch frame once the gaze has clearly moved past the halfway mark */
-    if(Math.abs(gx-(col-2))>.62)col=Math.round(gx)+2;if(Math.abs(gy-(row-2))>.62)row=Math.round(gy)+2;
-    f.style.backgroundPosition=`${col*25}% ${row*25}%`;
-    tl.style.transform=`perspective(700px) rotateY(${gx*2.5}deg) rotateX(${-gy*2}deg)`;
+    if(Math.abs(gx-(col-N))>.62)col=Math.round(gx)+N;if(Math.abs(gy-(row-N))>.62)row=Math.round(gy)+N;
+    f.style.backgroundPosition=`${col*12.5}% ${row*12.5}%`;
+    tl.style.transform=`perspective(700px) rotateY(${gx*1.25}deg) rotateX(${-gy}deg)`;
     requestAnimationFrame(loop)}
   if(!reduce)requestAnimationFrame(loop);
 }
